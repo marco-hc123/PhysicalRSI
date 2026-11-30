@@ -1,0 +1,6 @@
+task,candidate,layout_id,parent_score,candidate_score,delta_score_100,parent_success,candidate_success,parent_reused
+insert_tubes,insert_tubes-c3,20,0.4,0.4,0.0,False,False,False
+insert_tubes,insert_tubes-c3,21,1.0,1.0,0.0,True,True,False
+insert_tubes,insert_tubes-c3,22,1.0,1.0,0.0,True,True,False
+insert_tubes,insert_tubes-c3,23,1.0,1.0,0.0,True,True,False
+insert_tubes,insert_tubes-c3,24,1.0,1.0,0.0,True,True,False

@@ -1,0 +1,8 @@
+{
+  "parameters": {
+    "guide_height": -0.018
+  },
+  "rationale": "Development succeeded on 3 of 5 layouts; the two failures scored 0.4, but no phase-level evidence identifies their cause. Test a narrow insertion-depth hypothesis by lowering the guide target 3 mm from -0.015 to -0.018 along the slot axis. This changes only one bounded literal while preserving grasp geometry, stage durations, action budget, and safety checks.",
+  "expected_effect": "The slightly deeper guide and release target may help marginally seated tubes reach sufficient insertion depth before release. Any benefit remains unverified pending evaluation.",
+  "risk": "Additional depth could increase rack contact, binding, or tube displacement when alignment is imperfect, potentially regressing successful layouts. It would not address failures originating in grasping, assignment, or transport."
+}

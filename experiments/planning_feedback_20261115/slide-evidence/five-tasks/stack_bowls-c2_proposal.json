@@ -1,0 +1,8 @@
+{
+  "parameters": {
+    "instruction": "Stack all three bowls upright with their openings facing up: keep one bowl as the base, then center and lower each remaining bowl onto the stack one at a time, releasing only when supported. Leave one stable three-bowl stack, open both grippers, and return both arms home."
+  },
+  "rationale": "The parent succeeded in 0 of 5 completed development cases, but no motion traces identify the failure mechanism. This instruction-only refinement makes placement order, upright orientation, supported release, and the final arm state explicit without assuming a layout or changing the task.",
+  "expected_effect": "The clearer sequence may encourage centered placements and completion of the gripper-opening and homing requirements. This is an untested hypothesis, not an established improvement.",
+  "risk": "Additional sequencing language may not help the frozen policy or may constrain useful coordinated behavior. The reported connection and windowing warnings cannot be diagnosed or resolved through an instruction change."
+}

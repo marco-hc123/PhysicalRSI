@@ -1,0 +1,8 @@
+{
+  "parameters": {
+    "guide_height": -0.018
+  },
+  "rationale": "Development succeeded on 3 of 5 layouts; the two partial scores do not identify a failure phase. As one bounded hypothesis, lower the guide target by 3 mm from -0.015 to -0.018 to provide slightly more insertion-depth margin. This changes only the guide-height literal, preserving timing, action budget, grasp geometry, assignment weights, and safety checks.",
+  "expected_effect": "If marginal insertion depth contributes to failures, the slightly deeper guide and release pose may help tubes remain sufficiently seated after release. Improvement is unverified and requires evaluation.",
+  "risk": "A deeper target could increase rack contact, binding, or tube displacement, and could alter IK feasibility. It will not address failures caused by grasping or lateral misalignment."
+}

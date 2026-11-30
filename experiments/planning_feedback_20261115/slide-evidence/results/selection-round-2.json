@@ -1,0 +1,66 @@
+{
+  "round": 2,
+  "rule": "Full successes, then native mean partial score; ties retain current parent. Missing terminal never zero.",
+  "groups": {
+    "A": {
+      "id": "classify_A_r2_c2",
+      "source_sha256": "0ce5645210287ccee784f09e5a3a00240aef8b7424788dd99a99783d22222b68",
+      "valid": 3,
+      "unknown": 0,
+      "successes": 0,
+      "mean_score_valid_only": 0.09999999999999999,
+      "score_scale": "0..1; missing scores are null"
+    },
+    "B": {
+      "id": "classify_B_r2_c2",
+      "source_sha256": "a54cf9fb719b761fcff0bdeacfbe6952b6e5d324acc297a462a86ed62f4dcecf",
+      "valid": 3,
+      "unknown": 0,
+      "successes": 0,
+      "mean_score_valid_only": 0.09999999999999999,
+      "score_scale": "0..1; missing scores are null"
+    }
+  },
+  "candidates": {
+    "A": [
+      {
+        "id": "classify_A_r2_c1",
+        "source_sha256": "0e85f88fa56487a345029d5407fa3005396b0f3b7941fed67279790cbe4f7316",
+        "valid": 3,
+        "unknown": 0,
+        "successes": 0,
+        "mean_score_valid_only": 0.049999999999999996,
+        "score_scale": "0..1; missing scores are null"
+      },
+      {
+        "id": "classify_A_r2_c2",
+        "source_sha256": "0ce5645210287ccee784f09e5a3a00240aef8b7424788dd99a99783d22222b68",
+        "valid": 3,
+        "unknown": 0,
+        "successes": 0,
+        "mean_score_valid_only": 0.09999999999999999,
+        "score_scale": "0..1; missing scores are null"
+      }
+    ],
+    "B": [
+      {
+        "id": "classify_B_r2_c1",
+        "source_sha256": "3a87dedf331cc6a6c564ba465415e02136fbae95532e7a7c3eb2f8da68d1e24d",
+        "valid": 3,
+        "unknown": 0,
+        "successes": 0,
+        "mean_score_valid_only": 0.049999999999999996,
+        "score_scale": "0..1; missing scores are null"
+      },
+      {
+        "id": "classify_B_r2_c2",
+        "source_sha256": "a54cf9fb719b761fcff0bdeacfbe6952b6e5d324acc297a462a86ed62f4dcecf",
+        "valid": 3,
+        "unknown": 0,
+        "successes": 0,
+        "mean_score_valid_only": 0.09999999999999999,
+        "score_scale": "0..1; missing scores are null"
+      }
+    ]
+  }
+}

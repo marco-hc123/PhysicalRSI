@@ -1,0 +1,66 @@
+{
+  "round": 1,
+  "rule": "Full successes, then native mean partial score; ties retain current parent. Missing terminal never zero.",
+  "groups": {
+    "A": {
+      "id": "parent",
+      "source_sha256": "e21e333cd2f169c3d73be952e5fa6f2ca7e2f4e48042f5873fff64abc6f67e88",
+      "valid": 3,
+      "unknown": 0,
+      "successes": 0,
+      "mean_score_valid_only": 0.0,
+      "score_scale": "0..1; missing scores are null"
+    },
+    "B": {
+      "id": "classify_B_r1_c2",
+      "source_sha256": "1910cd00606792a3bc86f61bc3338c8c8f3e4a1aeb231124955d5a990f20b409",
+      "valid": 3,
+      "unknown": 0,
+      "successes": 0,
+      "mean_score_valid_only": 0.049999999999999996,
+      "score_scale": "0..1; missing scores are null"
+    }
+  },
+  "candidates": {
+    "A": [
+      {
+        "id": "classify_A_r1_c1",
+        "source_sha256": "a53a1ad02bbbfbb576ebefef7c97a9c53274f894089aea86a4dfe09822de1f7a",
+        "valid": 3,
+        "unknown": 0,
+        "successes": 0,
+        "mean_score_valid_only": 0.0,
+        "score_scale": "0..1; missing scores are null"
+      },
+      {
+        "id": "classify_A_r1_c2",
+        "source_sha256": "252364813e068a68e3e4f8e035da02186719bc6e6e0c0fc904847dc196b4e932",
+        "valid": 3,
+        "unknown": 0,
+        "successes": 0,
+        "mean_score_valid_only": 0.0,
+        "score_scale": "0..1; missing scores are null"
+      }
+    ],
+    "B": [
+      {
+        "id": "classify_B_r1_c1",
+        "source_sha256": "5ac51674ada7a982ae8effcaba400a7485a41918309f4a7a47cb6f14cb51a886",
+        "valid": 3,
+        "unknown": 0,
+        "successes": 0,
+        "mean_score_valid_only": 0.0,
+        "score_scale": "0..1; missing scores are null"
+      },
+      {
+        "id": "classify_B_r1_c2",
+        "source_sha256": "1910cd00606792a3bc86f61bc3338c8c8f3e4a1aeb231124955d5a990f20b409",
+        "valid": 3,
+        "unknown": 0,
+        "successes": 0,
+        "mean_score_valid_only": 0.049999999999999996,
+        "score_scale": "0..1; missing scores are null"
+      }
+    ]
+  }
+}

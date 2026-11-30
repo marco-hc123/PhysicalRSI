@@ -1,0 +1,912 @@
+[
+  {
+    "case": [
+      "stack_bowls",
+      "S2",
+      "development",
+      10
+    ],
+    "mechanism_audit": {
+      "relay_attempts": [],
+      "tube_tip_calibrations": null,
+      "jam_recovered_count": null,
+      "held_after_lift_bowls": 2
+    }
+  },
+  {
+    "case": [
+      "stack_bowls",
+      "S1",
+      "development",
+      10
+    ],
+    "mechanism_audit": {
+      "relay_attempts": [],
+      "tube_tip_calibrations": null,
+      "jam_recovered_count": null,
+      "held_after_lift_bowls": 2
+    }
+  },
+  {
+    "case": [
+      "stack_bowls",
+      "S1",
+      "development",
+      11
+    ],
+    "mechanism_audit": {
+      "relay_attempts": [],
+      "tube_tip_calibrations": null,
+      "jam_recovered_count": null,
+      "held_after_lift_bowls": 0
+    }
+  },
+  {
+    "case": [
+      "stack_bowls",
+      "S1",
+      "development",
+      12
+    ],
+    "mechanism_audit": {
+      "relay_attempts": [],
+      "tube_tip_calibrations": null,
+      "jam_recovered_count": null,
+      "held_after_lift_bowls": 2
+    }
+  },
+  {
+    "case": [
+      "stack_bowls",
+      "S1",
+      "development",
+      13
+    ],
+    "mechanism_audit": {
+      "relay_attempts": [],
+      "tube_tip_calibrations": null,
+      "jam_recovered_count": null,
+      "held_after_lift_bowls": 2
+    }
+  },
+  {
+    "case": [
+      "stack_bowls",
+      "S1",
+      "development",
+      14
+    ],
+    "mechanism_audit": {
+      "relay_attempts": [],
+      "tube_tip_calibrations": null,
+      "jam_recovered_count": null,
+      "held_after_lift_bowls": 1
+    }
+  },
+  {
+    "case": [
+      "stack_bowls",
+      "S2",
+      "development",
+      11
+    ],
+    "mechanism_audit": {
+      "relay_attempts": [],
+      "tube_tip_calibrations": null,
+      "jam_recovered_count": null,
+      "held_after_lift_bowls": 0
+    }
+  },
+  {
+    "case": [
+      "stack_bowls",
+      "S2",
+      "development",
+      12
+    ],
+    "mechanism_audit": {
+      "relay_attempts": [],
+      "tube_tip_calibrations": null,
+      "jam_recovered_count": null,
+      "held_after_lift_bowls": 0
+    }
+  },
+  {
+    "case": [
+      "stack_bowls",
+      "S2",
+      "development",
+      13
+    ],
+    "mechanism_audit": {
+      "relay_attempts": [],
+      "tube_tip_calibrations": null,
+      "jam_recovered_count": null,
+      "held_after_lift_bowls": 0
+    }
+  },
+  {
+    "case": [
+      "stack_bowls",
+      "S2",
+      "development",
+      14
+    ],
+    "mechanism_audit": {
+      "relay_attempts": [],
+      "tube_tip_calibrations": null,
+      "jam_recovered_count": null,
+      "held_after_lift_bowls": 0
+    }
+  },
+  {
+    "case": [
+      "stack_bowls",
+      "S3",
+      "development",
+      10
+    ],
+    "mechanism_audit": {
+      "relay_attempts": [],
+      "tube_tip_calibrations": null,
+      "jam_recovered_count": null,
+      "held_after_lift_bowls": 1
+    }
+  },
+  {
+    "case": [
+      "stack_bowls",
+      "S3",
+      "development",
+      11
+    ],
+    "mechanism_audit": {
+      "relay_attempts": [],
+      "tube_tip_calibrations": null,
+      "jam_recovered_count": null,
+      "held_after_lift_bowls": 0
+    }
+  },
+  {
+    "case": [
+      "stack_bowls",
+      "S3",
+      "development",
+      12
+    ],
+    "mechanism_audit": {
+      "relay_attempts": [],
+      "tube_tip_calibrations": null,
+      "jam_recovered_count": null,
+      "held_after_lift_bowls": 0
+    }
+  },
+  {
+    "case": [
+      "stack_bowls",
+      "S3",
+      "development",
+      13
+    ],
+    "mechanism_audit": {
+      "relay_attempts": [],
+      "tube_tip_calibrations": null,
+      "jam_recovered_count": null,
+      "held_after_lift_bowls": 0
+    }
+  },
+  {
+    "case": [
+      "stack_bowls",
+      "S3",
+      "development",
+      14
+    ],
+    "mechanism_audit": {
+      "relay_attempts": [],
+      "tube_tip_calibrations": null,
+      "jam_recovered_count": null,
+      "held_after_lift_bowls": 0
+    }
+  },
+  {
+    "case": [
+      "stack_bowls",
+      "S4",
+      "development",
+      10
+    ],
+    "mechanism_audit": {
+      "relay_attempts": [],
+      "tube_tip_calibrations": null,
+      "jam_recovered_count": null,
+      "held_after_lift_bowls": 1
+    }
+  },
+  {
+    "case": [
+      "stack_bowls",
+      "S4",
+      "development",
+      11
+    ],
+    "mechanism_audit": {
+      "relay_attempts": [],
+      "tube_tip_calibrations": null,
+      "jam_recovered_count": null,
+      "held_after_lift_bowls": 0
+    }
+  },
+  {
+    "case": [
+      "stack_bowls",
+      "S4",
+      "development",
+      12
+    ],
+    "mechanism_audit": {
+      "relay_attempts": [],
+      "tube_tip_calibrations": null,
+      "jam_recovered_count": null,
+      "held_after_lift_bowls": 0
+    }
+  },
+  {
+    "case": [
+      "stack_bowls",
+      "S4",
+      "development",
+      13
+    ],
+    "mechanism_audit": {
+      "relay_attempts": [],
+      "tube_tip_calibrations": null,
+      "jam_recovered_count": null,
+      "held_after_lift_bowls": 0
+    }
+  },
+  {
+    "case": [
+      "stack_bowls",
+      "S4",
+      "development",
+      14
+    ],
+    "mechanism_audit": {
+      "relay_attempts": [],
+      "tube_tip_calibrations": null,
+      "jam_recovered_count": null,
+      "held_after_lift_bowls": 0
+    }
+  },
+  {
+    "case": [
+      "stack_bowls",
+      "S1",
+      "holdout",
+      20
+    ],
+    "mechanism_audit": {
+      "relay_attempts": [],
+      "tube_tip_calibrations": null,
+      "jam_recovered_count": null,
+      "held_after_lift_bowls": 1
+    }
+  },
+  {
+    "case": [
+      "stack_bowls",
+      "S1",
+      "holdout",
+      21
+    ],
+    "mechanism_audit": {
+      "relay_attempts": [],
+      "tube_tip_calibrations": null,
+      "jam_recovered_count": null,
+      "held_after_lift_bowls": 0
+    }
+  },
+  {
+    "case": [
+      "stack_bowls",
+      "S1",
+      "holdout",
+      22
+    ],
+    "mechanism_audit": {
+      "relay_attempts": [],
+      "tube_tip_calibrations": null,
+      "jam_recovered_count": null,
+      "held_after_lift_bowls": 1
+    }
+  },
+  {
+    "case": [
+      "stack_bowls",
+      "S1",
+      "holdout",
+      23
+    ],
+    "mechanism_audit": {
+      "relay_attempts": [],
+      "tube_tip_calibrations": null,
+      "jam_recovered_count": null,
+      "held_after_lift_bowls": 2
+    }
+  },
+  {
+    "case": [
+      "stack_bowls",
+      "S1",
+      "holdout",
+      24
+    ],
+    "mechanism_audit": {
+      "relay_attempts": [],
+      "tube_tip_calibrations": null,
+      "jam_recovered_count": null,
+      "held_after_lift_bowls": 1
+    }
+  },
+  {
+    "case": [
+      "stack_bowls",
+      "S1",
+      "holdout",
+      25
+    ],
+    "mechanism_audit": {
+      "relay_attempts": [],
+      "tube_tip_calibrations": null,
+      "jam_recovered_count": null,
+      "held_after_lift_bowls": 0
+    }
+  },
+  {
+    "case": [
+      "stack_bowls",
+      "S1",
+      "holdout",
+      26
+    ],
+    "mechanism_audit": {
+      "relay_attempts": [],
+      "tube_tip_calibrations": null,
+      "jam_recovered_count": null,
+      "held_after_lift_bowls": 0
+    }
+  },
+  {
+    "case": [
+      "stack_bowls",
+      "S1",
+      "holdout",
+      27
+    ],
+    "mechanism_audit": {
+      "relay_attempts": [],
+      "tube_tip_calibrations": null,
+      "jam_recovered_count": null,
+      "held_after_lift_bowls": 1
+    }
+  },
+  {
+    "case": [
+      "stack_bowls",
+      "S1",
+      "holdout",
+      28
+    ],
+    "mechanism_audit": {
+      "relay_attempts": [],
+      "tube_tip_calibrations": null,
+      "jam_recovered_count": null,
+      "held_after_lift_bowls": 0
+    }
+  },
+  {
+    "case": [
+      "stack_bowls",
+      "S1",
+      "holdout",
+      29
+    ],
+    "mechanism_audit": {
+      "relay_attempts": [],
+      "tube_tip_calibrations": null,
+      "jam_recovered_count": null,
+      "held_after_lift_bowls": 2
+    }
+  },
+  {
+    "case": [
+      "stack_bowls",
+      "S1",
+      "holdout",
+      30
+    ],
+    "mechanism_audit": {
+      "relay_attempts": [],
+      "tube_tip_calibrations": null,
+      "jam_recovered_count": null,
+      "held_after_lift_bowls": 2
+    }
+  },
+  {
+    "case": [
+      "stack_bowls",
+      "S1",
+      "holdout",
+      31
+    ],
+    "mechanism_audit": {
+      "relay_attempts": [],
+      "tube_tip_calibrations": null,
+      "jam_recovered_count": null,
+      "held_after_lift_bowls": 0
+    }
+  },
+  {
+    "case": [
+      "stack_bowls",
+      "S1",
+      "holdout",
+      32
+    ],
+    "mechanism_audit": {
+      "relay_attempts": [],
+      "tube_tip_calibrations": null,
+      "jam_recovered_count": null,
+      "held_after_lift_bowls": 1
+    }
+  },
+  {
+    "case": [
+      "stack_bowls",
+      "S1",
+      "holdout",
+      33
+    ],
+    "mechanism_audit": {
+      "relay_attempts": [],
+      "tube_tip_calibrations": null,
+      "jam_recovered_count": null,
+      "held_after_lift_bowls": 0
+    }
+  },
+  {
+    "case": [
+      "stack_bowls",
+      "S1",
+      "holdout",
+      34
+    ],
+    "mechanism_audit": {
+      "relay_attempts": [],
+      "tube_tip_calibrations": null,
+      "jam_recovered_count": null,
+      "held_after_lift_bowls": 1
+    }
+  },
+  {
+    "case": [
+      "stack_bowls",
+      "S2",
+      "holdout",
+      20
+    ],
+    "mechanism_audit": {
+      "relay_attempts": [],
+      "tube_tip_calibrations": null,
+      "jam_recovered_count": null,
+      "held_after_lift_bowls": 0
+    }
+  },
+  {
+    "case": [
+      "stack_bowls",
+      "S2",
+      "holdout",
+      21
+    ],
+    "mechanism_audit": {
+      "relay_attempts": [],
+      "tube_tip_calibrations": null,
+      "jam_recovered_count": null,
+      "held_after_lift_bowls": 0
+    }
+  },
+  {
+    "case": [
+      "stack_bowls",
+      "S2",
+      "holdout",
+      22
+    ],
+    "mechanism_audit": {
+      "relay_attempts": [],
+      "tube_tip_calibrations": null,
+      "jam_recovered_count": null,
+      "held_after_lift_bowls": 0
+    }
+  },
+  {
+    "case": [
+      "stack_bowls",
+      "S2",
+      "holdout",
+      23
+    ],
+    "mechanism_audit": {
+      "relay_attempts": [],
+      "tube_tip_calibrations": null,
+      "jam_recovered_count": null,
+      "held_after_lift_bowls": 0
+    }
+  },
+  {
+    "case": [
+      "stack_bowls",
+      "S2",
+      "holdout",
+      24
+    ],
+    "mechanism_audit": {
+      "relay_attempts": [],
+      "tube_tip_calibrations": null,
+      "jam_recovered_count": null,
+      "held_after_lift_bowls": 0
+    }
+  },
+  {
+    "case": [
+      "stack_bowls",
+      "S2",
+      "holdout",
+      25
+    ],
+    "mechanism_audit": {
+      "relay_attempts": [],
+      "tube_tip_calibrations": null,
+      "jam_recovered_count": null,
+      "held_after_lift_bowls": 1
+    }
+  },
+  {
+    "case": [
+      "stack_bowls",
+      "S2",
+      "holdout",
+      26
+    ],
+    "mechanism_audit": {
+      "relay_attempts": [],
+      "tube_tip_calibrations": null,
+      "jam_recovered_count": null,
+      "held_after_lift_bowls": 0
+    }
+  },
+  {
+    "case": [
+      "stack_bowls",
+      "S2",
+      "holdout",
+      27
+    ],
+    "mechanism_audit": {
+      "relay_attempts": [],
+      "tube_tip_calibrations": null,
+      "jam_recovered_count": null,
+      "held_after_lift_bowls": 1
+    }
+  },
+  {
+    "case": [
+      "stack_bowls",
+      "S2",
+      "holdout",
+      28
+    ],
+    "mechanism_audit": {
+      "relay_attempts": [],
+      "tube_tip_calibrations": null,
+      "jam_recovered_count": null,
+      "held_after_lift_bowls": 0
+    }
+  },
+  {
+    "case": [
+      "stack_bowls",
+      "S2",
+      "holdout",
+      29
+    ],
+    "mechanism_audit": {
+      "relay_attempts": [],
+      "tube_tip_calibrations": null,
+      "jam_recovered_count": null,
+      "held_after_lift_bowls": 0
+    }
+  },
+  {
+    "case": [
+      "stack_bowls",
+      "S2",
+      "holdout",
+      30
+    ],
+    "mechanism_audit": {
+      "relay_attempts": [],
+      "tube_tip_calibrations": null,
+      "jam_recovered_count": null,
+      "held_after_lift_bowls": 0
+    }
+  },
+  {
+    "case": [
+      "stack_bowls",
+      "S2",
+      "holdout",
+      31
+    ],
+    "mechanism_audit": {
+      "relay_attempts": [],
+      "tube_tip_calibrations": null,
+      "jam_recovered_count": null,
+      "held_after_lift_bowls": 0
+    }
+  },
+  {
+    "case": [
+      "stack_bowls",
+      "S2",
+      "holdout",
+      32
+    ],
+    "mechanism_audit": {
+      "relay_attempts": [],
+      "tube_tip_calibrations": null,
+      "jam_recovered_count": null,
+      "held_after_lift_bowls": 0
+    }
+  },
+  {
+    "case": [
+      "stack_bowls",
+      "S2",
+      "holdout",
+      33
+    ],
+    "mechanism_audit": {
+      "relay_attempts": [],
+      "tube_tip_calibrations": null,
+      "jam_recovered_count": null,
+      "held_after_lift_bowls": 0
+    }
+  },
+  {
+    "case": [
+      "stack_bowls",
+      "S2",
+      "holdout",
+      34
+    ],
+    "mechanism_audit": {
+      "relay_attempts": [],
+      "tube_tip_calibrations": null,
+      "jam_recovered_count": null,
+      "held_after_lift_bowls": 0
+    }
+  },
+  {
+    "case": [
+      "stack_bowls",
+      "S0",
+      "holdout",
+      22
+    ],
+    "mechanism_audit": {
+      "relay_attempts": null,
+      "tube_tip_calibrations": null,
+      "jam_recovered_count": null,
+      "held_after_lift_bowls": null
+    }
+  },
+  {
+    "case": [
+      "stack_bowls",
+      "S0",
+      "holdout",
+      23
+    ],
+    "mechanism_audit": {
+      "relay_attempts": null,
+      "tube_tip_calibrations": null,
+      "jam_recovered_count": null,
+      "held_after_lift_bowls": null
+    }
+  },
+  {
+    "case": [
+      "stack_bowls",
+      "S0",
+      "holdout",
+      24
+    ],
+    "mechanism_audit": {
+      "relay_attempts": null,
+      "tube_tip_calibrations": null,
+      "jam_recovered_count": null,
+      "held_after_lift_bowls": null
+    }
+  },
+  {
+    "case": [
+      "stack_bowls",
+      "S0",
+      "holdout",
+      25
+    ],
+    "mechanism_audit": {
+      "relay_attempts": null,
+      "tube_tip_calibrations": null,
+      "jam_recovered_count": null,
+      "held_after_lift_bowls": null
+    }
+  },
+  {
+    "case": [
+      "stack_bowls",
+      "S0",
+      "holdout",
+      26
+    ],
+    "mechanism_audit": {
+      "relay_attempts": null,
+      "tube_tip_calibrations": null,
+      "jam_recovered_count": null,
+      "held_after_lift_bowls": null
+    }
+  },
+  {
+    "case": [
+      "stack_bowls",
+      "S0",
+      "holdout",
+      27
+    ],
+    "mechanism_audit": {
+      "relay_attempts": null,
+      "tube_tip_calibrations": null,
+      "jam_recovered_count": null,
+      "held_after_lift_bowls": null
+    }
+  },
+  {
+    "case": [
+      "stack_bowls",
+      "S0",
+      "holdout",
+      28
+    ],
+    "mechanism_audit": {
+      "relay_attempts": null,
+      "tube_tip_calibrations": null,
+      "jam_recovered_count": null,
+      "held_after_lift_bowls": null
+    }
+  },
+  {
+    "case": [
+      "stack_bowls",
+      "S0",
+      "holdout",
+      29
+    ],
+    "mechanism_audit": {
+      "relay_attempts": null,
+      "tube_tip_calibrations": null,
+      "jam_recovered_count": null,
+      "held_after_lift_bowls": null
+    }
+  },
+  {
+    "case": [
+      "stack_bowls",
+      "S0",
+      "holdout",
+      30
+    ],
+    "mechanism_audit": {
+      "relay_attempts": null,
+      "tube_tip_calibrations": null,
+      "jam_recovered_count": null,
+      "held_after_lift_bowls": null
+    }
+  },
+  {
+    "case": [
+      "stack_bowls",
+      "S0",
+      "holdout",
+      31
+    ],
+    "mechanism_audit": {
+      "relay_attempts": null,
+      "tube_tip_calibrations": null,
+      "jam_recovered_count": null,
+      "held_after_lift_bowls": null
+    }
+  },
+  {
+    "case": [
+      "stack_bowls",
+      "S0",
+      "holdout",
+      32
+    ],
+    "mechanism_audit": {
+      "relay_attempts": null,
+      "tube_tip_calibrations": null,
+      "jam_recovered_count": null,
+      "held_after_lift_bowls": null
+    }
+  },
+  {
+    "case": [
+      "stack_bowls",
+      "S0",
+      "holdout",
+      33
+    ],
+    "mechanism_audit": {
+      "relay_attempts": null,
+      "tube_tip_calibrations": null,
+      "jam_recovered_count": null,
+      "held_after_lift_bowls": null
+    }
+  },
+  {
+    "case": [
+      "stack_bowls",
+      "S0",
+      "holdout",
+      34
+    ],
+    "mechanism_audit": {
+      "relay_attempts": null,
+      "tube_tip_calibrations": null,
+      "jam_recovered_count": null,
+      "held_after_lift_bowls": null
+    }
+  },
+  {
+    "case": [
+      "stack_bowls",
+      "S0",
+      "holdout",
+      20
+    ],
+    "mechanism_audit": {
+      "relay_attempts": null,
+      "tube_tip_calibrations": null,
+      "jam_recovered_count": null,
+      "held_after_lift_bowls": null
+    }
+  },
+  {
+    "case": [
+      "stack_bowls",
+      "S0",
+      "holdout",
+      21
+    ],
+    "mechanism_audit": {
+      "relay_attempts": null,
+      "tube_tip_calibrations": null,
+      "jam_recovered_count": null,
+      "held_after_lift_bowls": null
+    }
+  }
+]

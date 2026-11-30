@@ -1,0 +1,8 @@
+{
+  "parameters": {
+    "guide_height": -0.018
+  },
+  "rationale": "Development succeeded on 3 of 5 layouts; the two partial scores do not identify a specific failure mechanism. Moving the guide target 3 mm deeper along the slot axis is a bounded test of insufficient insertion-depth margin. This changes only one pose-height literal, leaving stage durations, action budget, grasp geometry, assignment weights, and safety checks unchanged.",
+  "expected_effect": "If shallow seating contributes to failures, the slightly deeper guide and release target may increase insertion-depth margin while preserving upright placement and the return-home sequence. Improvement remains unverified.",
+  "risk": "Deeper insertion could increase rack contact, binding, or tube displacement. The changed target could also affect IK feasibility and candidate selection. It will not directly address missed grasps or lateral misalignment."
+}

@@ -1,6 +1,6 @@
 # PhysicalRSI｜从低 Token 执行到反馈驱动的技能改进
 
-本项目在 RoboDojo 仿真中复现 PhysicalRSI 的部分任务，研究两个问题：机器人为什么只需少量在线语言调用就能执行多步动作？当技能失败时，给 System 2 看什么反馈，能帮助它写出在新布局上更有效的技能代码？[上游项目](https://github.com/PhysicalRSI/PhysicalRSI) · [五期阶段汇报 PPT](reports/presentations/README.md)
+本项目在 RoboDojo 仿真中复现 PhysicalRSI 的部分任务，研究两个问题：机器人为什么只需少量在线语言调用就能执行多步动作？当技能失败时，给 System 2 看什么反馈，能帮助它写出在新布局上更有效的技能代码？[上游项目](https://github.com/PhysicalRSI/PhysicalRSI) · [五期汇报原稿、逐页代码与结果](reports/presentations/README.md)
 
 **截至 2026 年 11 月 29 日**，在每项任务各 15 个独立留出布局上，同时获得原生分数、执行反馈与相机关键帧的 C 组，分类完整成功 **6/15**，叠碗 **9/15**；两项任务的初始父策略均为 **0/15**。同一周的普通抓取实验给出了另一种结果：人工优化的 P11 在已知布局上领先，换到全新布局后，与对照均为 **4/14**。[最新汇报 PPT](reports/presentations/PhysicalRSI_report_20261129.pptx) · [逐布局配对与有效回执](experiments/feedback_code_20261129/README.md)
 

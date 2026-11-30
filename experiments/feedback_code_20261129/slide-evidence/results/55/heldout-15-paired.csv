@@ -1,0 +1,16 @@
+split,index,layout_sha256,S0_status,S0_score_100,S0_success,S0_steps,S1_status,S1_score_100,S1_success,S1_steps,S2_status,S2_score_100,S2_success,S2_steps
+holdout,20,90e18970bfc4922427bf9cd31af72b9c1e7e428f23fbfab3c91a034736543535,valid,0.0,False,800,valid,0.0,False,800,valid,0.0,False,800
+holdout,21,1332590a906e71cd03052dcb058c0f89778c2c47bad621869dc40f2b7b986891,valid,0.0,False,800,valid,0.0,False,800,valid,0.0,False,800
+holdout,22,b07467fa332c590959ecb73c3e7f66961d29c0cbc3208a265283679d86fc7b4f,valid,0.0,False,800,valid,0.0,False,800,valid,0.0,False,800
+holdout,23,77c325f1f55af55720a6243dec3653c398c016e437f6758871843d5c1161f3e4,valid,0.0,False,800,valid,0.0,False,800,valid,0.0,False,800
+holdout,24,6ca82a9f1069ce6e3e1516ed246efcf52d31988ef1d270d1656f0b8f4a689c8b,valid,0.0,False,800,valid,0.0,False,800,valid,0.0,False,800
+holdout,25,6b1edaab39af976602b3a2d510ab9c9e53dc245443c35c460c07cbafe7041991,valid,0.0,False,800,valid,0.0,False,800,valid,0.0,False,800
+holdout,26,a70c9060a68265cea5e41a41121acc0e4e2c101dd54852dcef901414ce02e28f,valid,0.0,False,800,valid,0.0,False,800,valid,0.0,False,800
+holdout,27,8ca900a2d4ff2e05a3ab73946c7d1f5c6ac6bfdacaab9ce693eae4c5977fd20c,valid,0.0,False,800,valid,0.0,False,800,valid,0.0,False,800
+holdout,28,cca95a413037915f60859f716716a8a8a3451f02cb4a6b79cc97dd19d827a068,valid,0.0,False,800,valid,0.0,False,800,valid,0.0,False,800
+holdout,29,d47f8fbc040af68ba85b6bd5a35a4a1bdc4ac27380a37a23ad484eeb0a1ffc4e,valid,0.0,False,800,valid,0.0,False,800,valid,0.0,False,800
+holdout,30,0663d08ccd6e0a4411f0c455b2107b8ac1a3b5068397d3d0f12a9a0b34f35e71,valid,0.0,False,800,valid,0.0,False,800,valid,0.0,False,800
+holdout,31,d529c9178eb927a986dde4ea397dd947244f0098de0ec171d0cc90351cfa9c16,valid,0.0,False,800,valid,0.0,False,800,valid,0.0,False,800
+holdout,32,dc96b852b8ee081721e16d00b364f2a7a9645c07dc11e60edef175b32e61e507,valid,0.0,False,800,valid,0.0,False,800,valid,0.0,False,800
+holdout,33,bf26d2be9b0db86368e9b472f7ea35feab82f775e8a64c37b25dbfb091b7fc69,valid,0.0,False,800,valid,0.0,False,800,valid,0.0,False,800
+holdout,34,1102ec02637534838092a51cc1b8c94617a3e8e88f5af148ce57f0e3f93c1a49,valid,0.0,False,800,valid,0.0,False,800,valid,0.0,False,800

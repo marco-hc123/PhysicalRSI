@@ -1,0 +1,8 @@
+{
+  "parameters": {
+    "instruction": "Stack all three bowls upright in one stable stack: keep one bowl as the base, place each remaining bowl onto it one at a time with openings facing up, align their centers, and lower each gently until supported before releasing; then open both grippers and return both arms home without disturbing the stack."
+  },
+  "rationale": "The parent failed all five completed development cases, but no motion traces identify a specific manipulation failure. This instruction-only refinement makes placement order, upright alignment, supported release, and final arm return explicit without assuming a layout or changing the task.",
+  "expected_effect": "The clearer sequence may encourage centered, supported placements and completion of the required final posture. This is an unevaluated hypothesis, not evidence of improvement.",
+  "risk": "Additional wording may not improve the frozen policy's behavior or may reduce fluency. The reported connection errors also leave possible execution issues that an instruction change cannot address."
+}

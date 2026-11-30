@@ -1,0 +1,8 @@
+{
+  "parameters": {
+    "lift_height": 1.045
+  },
+  "rationale": "The baseline achieved 5/5 development successes and a score of 100, leaving no measured improvement headroom. A conservative robustness hypothesis is to raise lift height by 5 mm, providing slightly more clearance when lifting cups away from blocks while retaining the successful contact, release, grip, and timing settings.",
+  "expected_effect": "May reduce incidental cup-rim contact with blocks during transfer and uncovering. This is unverified; no improvement is claimed. Task order, home motions, action budget, perception, and safety checks remain unchanged.",
+  "risk": "A higher lift target can alter planned trajectories or increase motion between sampled waypoints, potentially worsening cup stability or reachability. The supplied trace summaries end during uncover_blue, so they do not independently confirm completion of the final home motions despite the perfect native scores."
+}

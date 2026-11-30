@@ -215,5 +215,12 @@
     "sha256": "e5e8adafef4731b49ac8fb24463f3e33a64583d065d08d42666338b8b09c165c",
     "bytes": 300,
     "source_commit": "fc0b339f0d92f6de19ce7d6a2b1c81c716624ebd"
+  },
+  "THIRD_PARTY_NOTICES.md@4acb5ce60c345d0a38181387784dbf8fc1fffa45e0aef0fc38d8ec22c0bf2bde": {
+    "archived_path": "provenance/manifest_archive/4acb5ce60c345d0a38181387784dbf8fc1fffa45e0aef0fc38d8ec22c0bf2bde.txt",
+    "original_path": "THIRD_PARTY_NOTICES.md",
+    "sha256": "4acb5ce60c345d0a38181387784dbf8fc1fffa45e0aef0fc38d8ec22c0bf2bde",
+    "bytes": 2492,
+    "source_commit": "be36f97e4d55f15e947d3b77eab3a1bdb5239ebc"
   }
 }

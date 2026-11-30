@@ -1,0 +1,8 @@
+{
+  "parameters": {
+    "lift_height": 1.045
+  },
+  "rationale": "The baseline achieved 5/5 development successes and a score of 100, leaving no observed score headroom. Propose only a 5 mm increase in lift height as a conservative clearance hypothesis, preserving contact and release geometry, grip settings, waypoint limits, task order, and safety checks.",
+  "expected_effect": "Slightly greater cup clearance during transfer and uncovering may reduce incidental contact with stationary blocks. This is an untested robustness hypothesis, not a demonstrated improvement.",
+  "risk": "The higher target may alter planned trajectories or increase motion between sampled waypoints, potentially affecting grasp stability. Development traces do not show the final home stage, so their successful scores alone do not establish completion of the both-arms-home requirement."
+}

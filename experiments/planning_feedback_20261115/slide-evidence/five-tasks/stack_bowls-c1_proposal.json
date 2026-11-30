@@ -1,0 +1,8 @@
+{
+  "parameters": {
+    "instruction": "Stack all three bowls upright in one stable stack: keep one bowl as the base, then place the other two onto it one at a time, keeping their openings upward and aligning their centers before gently lowering and releasing each bowl. Once the stack is stable, open both grippers and return both arms home."
+  },
+  "rationale": "The five completed development cases had no successes, but no motion traces identify a specific manipulation failure. This instruction-only refinement makes placement order, upright alignment, release, and the final arm state explicit without assuming a particular layout or changing the task.",
+  "expected_effect": "The sequential wording may encourage centered placements and completion of the required gripper and arm reset. This is an untested hypothesis, not an established improvement.",
+  "risk": "The frozen policy may not benefit from added sequencing language, and sequential handling may consume more of the unchanged action budget. Reported connection and startup warnings also leave uncertainty that an instruction change cannot resolve."
+}

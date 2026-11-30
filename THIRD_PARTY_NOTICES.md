@@ -27,3 +27,5 @@ Generated candidate sources, manual diagnostic copies and runtime/source snapsho
 ## November 6–8 diagnostics and weekly report
 
 The new batch evidence distinguishes model-generated candidates, research-authored interventions, frozen upstream skills, runtime adaptations, and original experiment outputs by source path and hash. The weekly report is retained as an exact archival package; its method scripts retain their historical dependency and path context. Existing upstream and third-party notices remain applicable. This update does not distribute model checkpoints, assign a blanket license to research additions, or attribute the reproduction adapter's rejection conversion to the unchanged upstream source.
+
+The [dual-arm kinematics module](experiments/task_transfer_20261122/pickup/code/teacher_kin.py) credits the PyRUA-Lean Contributors and retains its Apache-2.0 notice. [License text](upstream/PhysicalRSI/LICENSE)
