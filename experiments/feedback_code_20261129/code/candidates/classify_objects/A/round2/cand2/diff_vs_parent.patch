@@ -1,0 +1,461 @@
+--- parent
++++ candidate
+@@ -1,232 +1,232 @@
++import math
++import itertools
++from collections import defaultdict
+ import numpy as np
+-import math
+-from typing import Sequence
+-from collections import defaultdict, Counter
+-
+-def quat_wxyz(rot: np.ndarray) -> tuple[float, float, float, float]:
+-    """A rotation matrix as a unit quaternion [w, x, y, z] (w >= 0)."""
+-
+-    m = rot
+-    tr = m[0, 0] + m[1, 1] + m[2, 2]
+-    if tr > 0:
+-        s = math.sqrt(tr + 1.0) * 2
+-        q = (0.25 * s, (m[2, 1] - m[1, 2]) / s, (m[0, 2] - m[2, 0]) / s, (m[1, 0] - m[0, 1]) / s)
+-    elif m[0, 0] > m[1, 1] and m[0, 0] > m[2, 2]:
+-        s = math.sqrt(1.0 + m[0, 0] - m[1, 1] - m[2, 2]) * 2
+-        q = ((m[2, 1] - m[1, 2]) / s, 0.25 * s, (m[0, 1] + m[1, 0]) / s, (m[0, 2] + m[2, 0]) / s)
+-    elif m[1, 1] > m[2, 2]:
+-        s = math.sqrt(1.0 + m[1, 1] - m[0, 0] - m[2, 2]) * 2
+-        q = ((m[0, 2] - m[2, 0]) / s, (m[0, 1] + m[1, 0]) / s, 0.25 * s, (m[1, 2] + m[2, 1]) / s)
+-    else:
+-        s = math.sqrt(1.0 + m[2, 2] - m[0, 0] - m[1, 1]) * 2
+-        q = ((m[1, 0] - m[0, 1]) / s, (m[0, 2] + m[2, 0]) / s, (m[1, 2] + m[2, 1]) / s, 0.25 * s)
+-    n = math.sqrt(sum(v * v for v in q))
+-    q = tuple(v / n for v in q)
+-    return q if q[0] >= 0 else tuple(-v for v in q)
+-
+-def rot_from_quat(q: Sequence[float]) -> np.ndarray:
+-    """[w, x, y, z] to a rotation matrix."""
+-
+-    w, x, y, z = (float(v) for v in q)
+-    n = math.sqrt(w * w + x * x + y * y + z * z)
+-    w, x, y, z = w / n, x / n, y / n, z / n
+-    return np.array(
+-        [
+-            [1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w)],
+-            [2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w)],
+-            [2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)],
+-        ]
+-    )
+-def target(cloud, rule):
+-    xy = cloud[:, :2]
+-    mean = xy.mean(0)
+-    val, vec = np.linalg.eigh(np.cov((xy-mean).T))
+-    major, minor = vec[:, 1], vec[:, 0]
+-    uv = (xy - mean) @ vec
+-    mid = np.percentile(uv[:, 1], [2, 98]).mean()
+-    near = abs(uv[:, 1] - mid) <= .015
+-    span = np.percentile(xy, [2, 98], axis=0).mean(0)
+-    if rule == 'T0':
+-        center = np.median(xy, axis=0)
+-    elif rule == 'T1':
+-        center = span
+-    elif rule == 'T3':
+-        center = mean + mid * major + np.median(uv[near, 0]) * minor if near.sum() >= 30 else span
+-    else:
+-        raise ValueError(rule)
+-    return np.r_[center,np.median(cloud[:,2])], minor, val[1]/max(val[0],1e-9), bool(rule=='T3' and near.sum()<30)
+-
+-def depth(cloud, point, rule):
+-    base = float(np.clip(point[2]-.025,.785,.835))
+-    if rule == 'Z1':
+-        return base, False
+-    dist = np.linalg.norm(cloud[:,:2]-point[:2],axis=1)
+-    local = cloud[dist<=.015]
+-    if len(local)<15:
+-        local=cloud[dist<=.025]
+-    if len(local)<15:
+-        return base, True
+-    top=np.percentile(local[:,2],90)
+-    return float(np.clip(.765+.55*max(0,top-.765),.783,max(.783,top-.008))), False
+-
+-def rotate(rot, angle):
+-    c,s=np.cos(angle),np.sin(angle)
+-    return np.array([[c,-s,0],[s,c,0],[0,0,1]]) @ rot
+-
+-def goals(tcp,rot):
+-    link=tcp-rot[:,0]*.145
+-    lifts=[round(float(x),4) for x in (max(1.06,link[2]+.14),max(1.06,link[2]+.12),1.06) if x>link[2]+.105]
+-    return link,list(dict.fromkeys(lifts))
+-
+-def grasp_pose(robot, arm, tcp, minor, ratio, align):
+-    q=np.array([.613,-.3593,.6163,.3392] if arm=='left' else [.3814,-.6197,.3785,.572])
+-    base=rot_from_quat(q/np.linalg.norm(q))
+-    if align and ratio>=1.4:
+-        delta=np.arctan2(minor[1],minor[0])-np.arctan2(base[1,1],base[0,1])
+-        options=[]
+-        for angle in (delta,delta+np.pi):
+-            rot=rotate(base,angle); wrist,_=goals(tcp,rot); quat=list(quat_wxyz(rot))
+-            check=robot.check_ik(arm,wrist,quat,details=True,kinematic=True)
+-            if check['ok']:options.append((check['joint_cost'],rot))
+-        if options:base=min(options,key=lambda x:x[0])[1]
+-    wrist,lifts=goals(tcp,base)
+-    return np.asarray(wrist),list(quat_wxyz(base)),lifts
+-def normalized(values):
+-    vector = np.asarray(values, dtype=float)
+-    return (vector / np.linalg.norm(vector)).tolist()
+-
+-def planar_inside(item, basket):
+-    w, x, y, z = normalized(basket['p'][3:])
+-    dx, dy = np.asarray(item['p'][:2])-basket['p'][:2]
+-    lx = (1-2*(y*y+z*z))*dx + 2*(x*y+w*z)*dy
+-    ly = 2*(x*y-w*z)*dx + (1-2*(x*x+z*z))*dy
+-    return abs(lx) < basket['d'][0]/2-.012 and abs(ly) < basket['d'][1]/2-.012
+-
+-def distance(a, b):
+-    return sum((a['p'][i]-b['p'][i])**2 for i in (0,1))
+-
+-def initial_assignments(items, baskets, inside):
+-    by_category = defaultdict(list)
+-    for item in items:
+-        by_category[item['category']].append(item)
+-    anchors = defaultdict(list)
+-    for index, basket in enumerate(baskets):
+-        occupants = {item['category'] for item in items if inside(item, basket)}
+-        if len(occupants) == 1:
+-            anchors[next(iter(occupants))].append(index)
+-    order = sorted(by_category, key=lambda cat: (not anchors[cat], -len(by_category[cat]),
+-                    -np.mean([item.get('confidence', 0.) for item in by_category[cat]]), cat))
+-    assigned = {}
+-    for cat in order[:len(baskets)]:
+-        available = set(range(len(baskets))) - set(assigned.values())
+-        options = sorted(available.intersection(anchors[cat])) or sorted(available)
+-        assigned[cat] = min(options, key=lambda i: np.mean([distance(item, baskets[i]) for item in by_category[cat]]))
+-    return assigned
+-def neighbor(record, cat, xy):
+-    return record['category'] == cat and sum((a-b)**2 for a,b in zip(record['xy'],xy)) < .0016
+-
+-def assignments_now(current, baskets, assigned, inside):
+-    items = [o for o in current if o['category'] != 'basket']
+-    visible = sorted((o for o in current if o['category']=='basket'),key=lambda o:tuple(o['p'][:2]))
+-    def dist(a,b):
+-        return sum((a['p'][i]-b['p'][i])**2 for i in (0,1))
+-    available = {}
+-    for b in visible:
+-        indices = [i for i, ref in enumerate(baskets) if dist(ref,b)<.0025]
+-        if not indices:
+-            indices = [len(baskets)]
++
++ARMS=('left','right')
++BASE={'left':(.613,-.3593,.6163,.3392),'right':(.3814,-.6197,.3785,.572)}
++
++def mat(q):
++    w,x,y,z=np.asarray(q,float)/max(np.linalg.norm(q),1e-12)
++    return np.array([[1-2*(y*y+z*z),2*(x*y-w*z),2*(x*z+w*y)],[2*(x*y+w*z),1-2*(x*x+z*z),2*(y*z-w*x)],[2*(x*z-w*y),2*(y*z+w*x),1-2*(x*x+y*y)]])
++
++def quat(r):
++    a,b,c=r[0];d,e,f=r[1];g,h,i=r[2]
++    k=np.array([[a-e-i,b+d,c+g,h-f],[b+d,e-a-i,f+h,c-g],[c+g,f+h,i-a-e,d-b],[h-f,c-g,d-b,a+e+i]])
++    v=np.linalg.eigh(k)[1][:,-1][[3,0,1,2]]
++    return (v if v[0]>=0 else -v).tolist()
++
++def yaw(r,angle):
++    c=math.cos(angle);s=math.sin(angle)
++    return np.array([[c,-s,0],[s,c,0],[0,0,1]])@r
++
++def tilted(r,arm,xy):
++    v=np.asarray(xy)-np.array([-.32 if arm=='left' else .32,-.34]);v=v/max(np.linalg.norm(v),.001)
++    axis=np.array([v[1],-v[0],0.]);x,y,z=axis
++    k=np.array([[0,-z,y],[z,0,-x],[-y,x,0]])
++    return (np.eye(3)+math.sin(.32)*k+(1-math.cos(.32))*(k@k))@r
++
++def xy(o):
++    return np.array(o['p'][:2],float)
++
++def cloud(o):
++    v=np.asarray(o.get('cloud',[]),float).reshape(-1,3)
++    return v[np.isfinite(v).all(1)]
++
++def frame(b):
++    p=b['p'];r=mat(p[3:7]) if len(p)>=7 else np.eye(3)
++    a=math.atan2(r[1,0],r[0,0]);c=math.cos(a);s=math.sin(a)
++    h=np.array([[c,-s],[s,c]])
++    dims=b.get('d')
++    if dims is None or len(dims)<2 or min(dims[:2])<=0:
++        v=cloud(b);dims=np.ptp((v[:,:2]-xy(b))@h,axis=0) if len(v)>3 else [.18,.16]
++    return h,np.maximum(.03,np.array(dims[:2],float)/2)
++
++def inside(o,b):
++    h,ext=frame(b)
++    return bool(np.all(np.abs((xy(o)-xy(b))@h)<ext-.010))
++
++def update(inst,baskets,assigned):
++    seen=sorted((b for b in inst if b['category']=='basket'),key=lambda b:tuple(xy(b)))
++    unused=set(range(len(baskets)))
++    for b in seen:
++        i=min(unused,key=lambda j:np.linalg.norm(xy(baskets[j])-xy(b)),default=None)
++        if i is not None and np.linalg.norm(xy(baskets[i])-xy(b))<.085:
++            baskets[i]=b;unused.remove(i)
++        elif len(baskets)<3:
+             baskets.append(b)
+-        if len(indices)==1 and indices[0] not in assigned.values():
+-            available[indices[0]] = b
+-    pending = {o['category'] for o in items} - set(assigned)
+-    added = {}
+-    empty = {}
+-    for i,b in sorted(available.items()):
+-        occupants = {o['category'] for o in items if inside(o,b)}
+-        if not occupants:
+-            empty[i] = b
+-        elif len(occupants)==1 and occupants <= pending:
+-            cat = occupants.pop()
+-            added[cat] = assigned[cat] = i
+-            pending.remove(cat)
+-    while empty and pending:
+-        options=[]
+-        for cat in pending:
+-            group = [o for o in items if o['category']==cat]
+-            for i,b in empty.items():
+-                options.append((sum(dist(o,b) for o in group)/len(group),cat,i))
+-        _,cat,i = min(options)
+-        added[cat] = assigned[cat] = i
+-        pending.remove(cat)
+-        del empty[i]
+-    return added
+-
+-def depth_c7(cloud, point, base):
+-    distance=np.linalg.norm(cloud[:,:2]-point[:2],axis=1)
+-    local=cloud[distance<=.015]
+-    if len(local)<15:
+-        local=cloud[distance<=.025]
+-    if len(local)<15:
+-        return base
+-    top=float(np.percentile(local[:,2],90))
+-    h=max(0.,top-.765)
+-    if h>=.025:
+-        return base
+-    return float(np.clip(.765+.50*h,.777,max(.777,top-.006)))
++    groups=defaultdict(list)
++    for o in inst:
++        if o['category']!='basket' and o['category'] not in assigned:
++            groups[o['category']].append(o)
++    free=sorted(set(range(len(baskets)))-set(assigned.values()))
++    cats=sorted(groups,key=lambda c:(-sum(any(inside(o,baskets[i]) for i in free) for o in groups[c]),-len(groups[c]),c))[:len(free)]
++    def cost(perm):
++        v=0.
++        for c,i in zip(cats,perm):
++            b=baskets[i];p=xy(b)
++            for o in groups[c]:
++                t=xy(o);cross=min(max(0.,max(t[0],p[0])-.05),max(0.,-min(t[0],p[0])-.05))
++                v+=np.linalg.norm(t-p)+1.8*cross-3.*inside(o,b)
++        return v
++    if cats:
++        assigned.update(zip(cats,min(itertools.permutations(free,len(cats)),key=cost)))
++
++def pick_shape(o,table,trial):
++    v=cloud(o)
++    if len(v)<4:return None
++    if len(v)>60:
++        lo,hi=np.percentile(v,[1,99],axis=0);w=v[np.all((v>=lo-.002)&(v<=hi+.002),axis=1)]
++        if len(w)>30:v=w
++    x=v[:,:2];mean=x.mean(0);eig,axes=np.linalg.eigh(np.cov((x-mean).T));uv=(x-mean)@axes
++    lo,hi=np.percentile(uv,[3,97],axis=0);mid=(lo+hi)*.5
++    best=None
++    for f in ((0.,) if trial==0 else (.15,-.15,.0)):
++        u=mid[1]+f*(hi[1]-lo[1]);section=uv[np.abs(uv[:,1]-u)<=max(.010,min(.019,.27*(hi[1]-lo[1])))]
++        if len(section)<4:continue
++        s,t=np.percentile(section[:,0],[5,95]);score=t-s+.012*abs(f)-(.001 if trial and f!=0 else 0.)
++        if best is None or score<best[0]:best=(score,u,(s+t)/2)
++    if best is not None:mid=np.array([best[2],best[1]])
++    pt=mean+axes@mid;rr=np.linalg.norm(x-pt,axis=1);local=v[rr<=.016]
++    if len(local)<8:local=v[np.argsort(rr)[:min(24,len(v))]]
++    top=float(np.percentile(local[:,2],90));floor=table
++    if not np.isfinite(floor) or not -.008<=top-floor<=.23:floor=min(.765,top-.012)
++    z=max(floor+.011,min(top-.006,floor+.54*max(.0,top-floor)))-min(trial,1)*.004
++    return np.r_[pt,z],axes[:,0],float(eig[1]/max(1e-9,eig[0])),max(.012,min(.067,z-floor)),min(.061,max(.013,(hi[0]-lo[0])*.5))
++
++def drop_points(b,arm,inst,table,under,radius):
++    center=xy(b);h,ext=frame(b);v=cloud(b)
++    rim=float(np.percentile(v[:,2],97)) if len(v)>5 else table+.07
++    rim=np.clip(rim,table+.035,table+.155)
++    others=[o for o in inst if o['category']!='basket' and inside(o,b)]
++    avail=np.maximum(0.,np.minimum(ext-(radius+.013),ext*.59))
++    side=-1 if arm=='left' else 1
++    offsets=[(0.,0.),(.8,0.),(-.8,0.),(.65,-.7),(-.65,-.7),(.5,.70),(-.5,.70),(0.,-.8)]
++    ranked=[]
++    for f in offsets:
++        pos=center+h@(avail*np.array(f));gap=min((np.linalg.norm(pos-xy(o)) for o in others),default=.2)
++        score=1.6*max(.0,2*radius+.020-gap)+.26*np.linalg.norm(pos-center)-(.27 if abs(center[0])<.12 else .08)*side*(pos[0]-center[0])+.14*(pos[1]-center[1])
++        z=rim+under+.014
++        for o in others:
++            if np.linalg.norm(xy(o)-pos)<radius+.027:
++                w=cloud(o)
++                if len(w):z=max(z,float(np.percentile(w[:,2],90))+under+.012)
++        ranked.append((score,np.r_[pos,min(z,table+.205)]))
++    return [p for _,p in sorted(ranked,key=lambda k:k[0])]
++
++def kin(robot,arm,w,q):
++    a=robot.check_ik(arm,w.tolist(),q,details=True,kinematic=True)
++    return float(a['joint_cost']) if a['ok'] else None
++
++def grips(robot,arm,shape,trial):
++    p,minor,ratio,_,_=shape;base=mat(BASE[arm]);delta=math.atan2(minor[1],minor[0])-math.atan2(base[1,1],base[0,1]);delta=(delta+math.pi/2)%math.pi-math.pi/2
++    rotations=[base]
++    if ratio>1.22:rotations.extend([yaw(base,delta),yaw(base,delta+math.pi)])
++    elif trial:rotations.append(yaw(base,.70))
++    rotations.append(tilted(rotations[1] if len(rotations)>1 else base,arm,p[:2]))
++    opts=[]
++    for j,r in enumerate(rotations):
++        q=quat(r);w=p-.145*r[:,0];c=kin(robot,arm,w,q)
++        if c is None:continue
++        high=w+np.array([0.,0.,.066]);ch=kin(robot,arm,high,q)
++        if ch is None:
++            high=w+[0,0,.046];ch=kin(robot,arm,high,q)
++            if ch is None:continue
++        alignment=abs(np.dot(r[:2,1],minor))/max(.001,np.linalg.norm(r[:2,1]))
++        score=.10*(c+ch)+min(2.4,max(0.,ratio-1.1))*(1.-min(1.,alignment))+.21*(j==len(rotations)-1)
++        opts.append((score,w,high,r,q))
++    return sorted(opts,key=lambda o:o[0])
++
++def releases(robot,arm,points,pickrot):
++    base=mat(BASE[arm]);rots=[pickrot]
++    if np.linalg.norm(base-pickrot)>.12:rots.append(base)
++    rots.append(tilted(base,arm,points[0][:2]));out=[]
++    for idx,r in enumerate(rots):
++        q=quat(r);found=0
++        for j,p in enumerate(points):
++            w=p-.145*r[:,0];k=kin(robot,arm,w,q)
++            if k is not None:
++                out.append((.08*k+.10*idx+.07*j,w,q));found+=1
++                if found>=2:break
++    return sorted(out,key=lambda t:t[0])
+ 
+ def policy(robot,memory):
+-    visible=robot.observe_3d()['instances']
+-    baskets=sorted([x for x in visible if x['category']=='basket'],key=lambda x:tuple(x['p'][:2]))
+-    assigned=initial_assignments([x for x in visible if x['category']!='basket'],baskets,planar_inside)
+-    records=[]
+-    directions={a:normalized(q) for a,q in [('left',[.613,-.3593,.6163,.3392]),('right',[.3814,-.6197,.3785,.572])]}
+-    for turn in range(8):
+-        if robot.remaining_steps()<=30:break
+-        scene=robot.observe_3d()['instances'];assignments_now(scene,baskets,assigned,planar_inside)
+-        choices=[]
+-        for item in scene:
+-            cat=item['category'];xy=item['p'][:2]
++    baskets=[];assigned={};history=[];active=None
++    parked={a:True for a in ARMS};last={a:None for a in ARMS};opened={a:robot.opening(a)>.80 for a in ARMS};scale={a:float(robot.opening(a)) for a in ARMS}
++    empty_views=0
++    def home(a):
++        if robot.retreat_home(a):parked[a]=True;last[a]=None
++    def op(a):
++        robot.gripper(a,1);opened[a]=True;scale[a]=max(scale[a],float(robot.opening(a)))
++    for turn in range(40):
++        if robot.remaining_steps()<14:break
++        view=robot.observe_3d(reobserve=turn>0);inst=view['instances'];table=float(view.get('z_table',.765))
++        if not np.isfinite(table):table=.765
++        update(inst,baskets,assigned);waiting=[];counts=defaultdict(int)
++        for o in inst:
++            cat=o['category']
+             if cat not in assigned:continue
+-            past=[r for r in records if neighbor(r,cat,xy)]
+-            if len(past)>=2 or any((r['deposited'] and r['opening']>=.020) or r['cooldown']>turn for r in past):continue
+-            hits=[b for b in scene if b['category']=='basket' and distance(b,baskets[assigned[cat]])<.0025]
+-            if len(hits)==1 and not planar_inside(item,hits[0]):choices.append((distance(item,hits[0]),item,hits[0]))
+-        if not choices:break
+-        _,item,basket=min(choices,key=lambda t:t[0])
+-        cat=item['category'];xy=item['p'][:2];bx,by=basket['p'][:2]
+-        cloud=np.asarray(item['cloud'])
+-        for attempt in range(2):
+-            rec={'category':cat,'xy':xy,'deposited':False,'opening':0.,'cooldown':0};records.append(rec)
+-            if not len(cloud):rec['cooldown']=turn+2;break
+-            point,minor,ratio,_=target(cloud,'T3');z=depth_c7(cloud,point,depth(cloud,point,'Z2')[0])
+-            if attempt:z=max(.776,z-.004)
+-            tcp=np.r_[point[:2],z];preferred='left' if xy[0]+bx<0 else 'right'
+-            for arm in (preferred,'left' if preferred=='right' else 'right'):
+-                wrist,quat,_=grasp_pose(robot,arm,tcp,minor,ratio,True);high=[*wrist[:2],max(1.02,wrist[2]+.08)]
+-                if robot.move('approach',arm,high,quat):break
+-            else:rec['cooldown']=turn+2;break
+-            robot.gripper(arm,1)
+-            if robot.move('contact',arm,wrist,quat):
+-                robot.preclose_servo(arm,wrist,quat,max_steps=8);robot.steady_close(arm)
+-                if robot.move('lift',arm,wrist+[0,0,.03],quat,slow=True) and robot.move('lift',arm,high,quat):
+-                    if robot.opening(arm)<.012:
+-                        robot.gripper(arm,1)
+-                        if sum(neighbor(r,cat,xy) for r in records)==1:continue
+-                        robot.retreat_home(arm);break
+-                    off=-.065 if arm=='left' else .065
+-                    dests=([[bx+off,by-.035,.99],[bx+off,by-.055,.99]] if abs(bx)<.1 else [[bx-.015,by-.015,1.00],[bx-.0175,by-.035,1.01]])
+-                    for dest in dests:
+-                        if robot.move('transport',arm,dest,directions[arm]):
+-                            rec['opening']=robot.opening(arm);robot.gripper(arm,1)
+-                            rec['deposited']=True;break
+-                    if rec['deposited']:robot.retreat_home(arm);break
+-            rec['cooldown']=turn+2
+-            if robot.opening(arm)<.82:
+-                if not robot.move('recover_above_source',arm,high,quat):raise RuntimeError('safe source recovery rejected')
+-                robot.gripper(arm,1)
+-            robot.retreat_home(arm);break
+-    for arm in ('left','right'):
+-        if robot.opening(arm)<.82:robot.gripper(arm,1)
+-        state=robot.observe_3d()['state']
+-        if max(abs(np.asarray(state[arm+'_arm_joint_state'])-state['initial'][arm]))>.08:robot.retreat_home(arm)
++            b=baskets[assigned[cat]]
++            if inside(o,b):continue
++            prior=[k for k,(c,p) in enumerate(history) if cat==c and np.linalg.norm(xy(o)-p)<.030]
++            counts[cat]+=1
++            if len(prior)<3 and len(o.get('cloud',[]))>=4:waiting.append((o,b,len(prior)))
++        candidates=[]
++        for o,b,n in waiting:
++            p=xy(o);d=xy(b)
++            for a in ARMS:
++                side=-1 if a=='left' else 1
++                start=last[a] if last[a] is not None else np.array([side*.29,-.25]);cross=max(0.,-min(side*p[0],side*d[0])-.035)
++                cost=.83*np.linalg.norm(p-d)+.50*np.linalg.norm(start-p)+2.6*cross+(.10 if active and active!=a else 0.)+.034*min(5,counts[o['category']])+n*.57
++                candidates.append((cost,o,b,n,a))
++        chosen=None;shape_cache={}
++        for _,o,b,n,a in sorted(candidates,key=lambda v:v[0]):
++            key=(o['category'],*xy(o),n)
++            if key not in shape_cache:shape_cache[key]=pick_shape(o,table,n)
++            s=shape_cache[key]
++            if s is None:continue
++            points=drop_points(b,a,inst,table,s[3],s[4]);opts=grips(robot,a,s,n)
++            other='left' if a=='right' else 'right'
++            for _,w,high,r,q in opts:
++                dest=releases(robot,a,points,r)
++                if not dest:continue
++                if not parked[other] and last[other] is not None and min(np.linalg.norm(last[other]-xy(o)),np.linalg.norm(last[other]-xy(b)))<.22:home(other)
++                if robot.move('approach',a,high.tolist(),q):
++                    chosen=(o,a,w,high,q,dest,points);parked[a]=False;active=a;last[a]=xy(o);break
++            if chosen is not None or robot.remaining_steps()<14:break
++        if chosen is None:
++            empty_views+=1
++            for a in ARMS:
++                if not parked[a]:home(a)
++            if empty_views>=2:break
++            continue
++        empty_views=0;o,a,w,high,q,dest,points=chosen;history.append((o['category'],xy(o)))
++        if not opened[a]:op(a)
++        if not robot.move('contact',a,w.tolist(),q):
++            if not robot.move('recover_above_source',a,high.tolist(),q):home(a)
++            continue
++        robot.preclose_servo(a,w.tolist(),q,max_steps=5);robot.steady_close(a);opened[a]=False
++        up=robot.move('lift',a,high.tolist(),q)
++        if not up:
++            up=robot.move('lift',a,(w+[0,0,.036]).tolist(),q,slow=True)
++        if not up or robot.opening(a)<(.011 if scale[a]>.22 else .0013):
++            op(a)
++            if not up:home(a)
++            continue
++        placed=False
++        for _,dw,dq in dest:
++            if robot.move('transport',a,dw.tolist(),dq):
++                op(a);last[a]=np.asarray(dw[:2]);placed=True;break
++        if not placed:
++            for p in points[:3]:
++                rr=tilted(mat(BASE[a]),a,p[:2]);dw=p-.145*rr[:,0]+[0,0,.025];dq=quat(rr)
++                if robot.move('transport',a,dw.tolist(),dq):op(a);last[a]=dw[:2];placed=True;break
++        if not placed:
++            if robot.move('recover_above_source',a,high.tolist(),q):
++                op(a);home(a)
++            else:
++                home(a);op(a)
++    for a in ARMS:
++        if not opened[a] and robot.remaining_steps()>0:op(a)
++        if not parked[a] and robot.remaining_steps()>0:home(a)
+     return 'program_complete'

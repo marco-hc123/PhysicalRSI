@@ -1,5 +1,7 @@
 # 报告与汇报材料
 
+给汇报读者的入口是[五期阶段汇报原稿与页码索引](presentations/README.md)。最后一期把抓取泛化与分类、叠碗的代码自改进放在一起比较。[11 月 29 日结果与证据](../experiments/feedback_code_20261129/README.md)
+
 11 月 16–22 日可从[抓取正式布局图](../experiments/task_transfer_20261122/figures/01_pickup_formal.png)、[十版本筛选图](../experiments/task_transfer_20261122/figures/02_pickup_screen.png)和[分类正式布局图](../experiments/task_transfer_20261122/figures/03_classify_formal.png)查阅两项任务的结果与分母。[W47 实验与逐回合证据](../experiments/task_transfer_20261122/README.md)
 
 11 月 9–15 日的阶段结论与比较表见[规划反馈与独立验收](../experiments/planning_feedback_20261115/README.md)，其中包含分类开发与独立验收图及分组数据。11 月 19–20 日的配对复测见[三模块抓取迁移](../experiments/pickup_transfer_20261119/README.md)。

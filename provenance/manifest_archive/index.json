@@ -208,5 +208,12 @@
     "sha256": "feefb4dfa8a6c6f556f413cfd1c76e4a9fe10d28c78c21f30e062391afa36994",
     "bytes": 10684,
     "source_commit": "5d6018d7ad49c8347592d6ec1833f004fb6611c2"
+  },
+  "reports/presentations/README.md@e5e8adafef4731b49ac8fb24463f3e33a64583d065d08d42666338b8b09c165c": {
+    "archived_path": "provenance/manifest_archive/e5e8adafef4731b49ac8fb24463f3e33a64583d065d08d42666338b8b09c165c.txt",
+    "original_path": "reports/presentations/README.md",
+    "sha256": "e5e8adafef4731b49ac8fb24463f3e33a64583d065d08d42666338b8b09c165c",
+    "bytes": 300,
+    "source_commit": "fc0b339f0d92f6de19ce7d6a2b1c81c716624ebd"
   }
 }

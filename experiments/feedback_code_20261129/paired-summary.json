@@ -1,0 +1,70 @@
+[
+  {
+    "task": "classify_objects",
+    "cohort": "heldout",
+    "outcomes": {
+      "P0": {
+        "paired_n": 15,
+        "planned_n": 15,
+        "mean": 3.0,
+        "successes": 0,
+        "paired_mean_delta": 0.0
+      },
+      "A": {
+        "paired_n": 15,
+        "planned_n": 15,
+        "mean": 34.0,
+        "successes": 2,
+        "paired_mean_delta": 31.0
+      },
+      "B": {
+        "paired_n": 14,
+        "planned_n": 15,
+        "mean": 12.5,
+        "successes": 0,
+        "paired_mean_delta": 9.285714285714286
+      },
+      "C": {
+        "paired_n": 15,
+        "planned_n": 15,
+        "mean": 52.0,
+        "successes": 6,
+        "paired_mean_delta": 49.0
+      }
+    }
+  },
+  {
+    "task": "stack_bowls",
+    "cohort": "heldout",
+    "outcomes": {
+      "P0": {
+        "paired_n": 15,
+        "planned_n": 15,
+        "mean": 2.0,
+        "successes": 0,
+        "paired_mean_delta": 0.0
+      },
+      "A": {
+        "paired_n": 15,
+        "planned_n": 15,
+        "mean": 22.0,
+        "successes": 3,
+        "paired_mean_delta": 20.0
+      },
+      "B": {
+        "paired_n": 15,
+        "planned_n": 15,
+        "mean": 51.666666666666664,
+        "successes": 7,
+        "paired_mean_delta": 49.666666666666664
+      },
+      "C": {
+        "paired_n": 15,
+        "planned_n": 15,
+        "mean": 66.0,
+        "successes": 9,
+        "paired_mean_delta": 64.0
+      }
+    }
+  }
+]

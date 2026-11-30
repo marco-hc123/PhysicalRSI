@@ -1,0 +1,400 @@
+--- parent
++++ candidate
+@@ -1,131 +1,271 @@
++import math
+ import numpy as np
+-import math
+-from typing import Sequence
+-from collections import defaultdict, Counter
+-
+-def quat_wxyz(rot: np.ndarray) -> tuple[float, float, float, float]:
+-    """A rotation matrix as a unit quaternion [w, x, y, z] (w >= 0)."""
+-
+-    m = rot
+-    tr = m[0, 0] + m[1, 1] + m[2, 2]
++
++
++def quat(m):
++    # Matrix columns are the desired link axes in world coordinates.
++    tr = np.trace(m)
+     if tr > 0:
+-        s = math.sqrt(tr + 1.0) * 2
+-        q = (0.25 * s, (m[2, 1] - m[1, 2]) / s, (m[0, 2] - m[2, 0]) / s, (m[1, 0] - m[0, 1]) / s)
+-    elif m[0, 0] > m[1, 1] and m[0, 0] > m[2, 2]:
+-        s = math.sqrt(1.0 + m[0, 0] - m[1, 1] - m[2, 2]) * 2
+-        q = ((m[2, 1] - m[1, 2]) / s, 0.25 * s, (m[0, 1] + m[1, 0]) / s, (m[0, 2] + m[2, 0]) / s)
+-    elif m[1, 1] > m[2, 2]:
+-        s = math.sqrt(1.0 + m[1, 1] - m[0, 0] - m[2, 2]) * 2
+-        q = ((m[0, 2] - m[2, 0]) / s, (m[0, 1] + m[1, 0]) / s, 0.25 * s, (m[1, 2] + m[2, 1]) / s)
++        s = 2 * math.sqrt(1 + tr)
++        q = [s/4, (m[2,1]-m[1,2])/s, (m[0,2]-m[2,0])/s, (m[1,0]-m[0,1])/s]
+     else:
+-        s = math.sqrt(1.0 + m[2, 2] - m[0, 0] - m[1, 1]) * 2
+-        q = ((m[1, 0] - m[0, 1]) / s, (m[0, 2] + m[2, 0]) / s, (m[1, 2] + m[2, 1]) / s, 0.25 * s)
+-    n = math.sqrt(sum(v * v for v in q))
+-    q = tuple(v / n for v in q)
+-    return q if q[0] >= 0 else tuple(-v for v in q)
+-
+-def rot_from_quat(q: Sequence[float]) -> np.ndarray:
+-    """[w, x, y, z] to a rotation matrix."""
+-
+-    w, x, y, z = (float(v) for v in q)
+-    n = math.sqrt(w * w + x * x + y * y + z * z)
+-    w, x, y, z = w / n, x / n, y / n, z / n
+-    return np.array(
+-        [
+-            [1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w)],
+-            [2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w)],
+-            [2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)],
+-        ]
+-    )
+-def target(cloud, rule):
+-    xy = cloud[:, :2]
+-    mean = xy.mean(0)
+-    val, vec = np.linalg.eigh(np.cov((xy-mean).T))
+-    major, minor = vec[:, 1], vec[:, 0]
+-    uv = (xy - mean) @ vec
+-    mid = np.percentile(uv[:, 1], [2, 98]).mean()
+-    near = abs(uv[:, 1] - mid) <= .015
+-    span = np.percentile(xy, [2, 98], axis=0).mean(0)
+-    if rule == 'T0':
+-        center = np.median(xy, axis=0)
+-    elif rule == 'T1':
+-        center = span
+-    elif rule == 'T3':
+-        center = mean + mid * major + np.median(uv[near, 0]) * minor if near.sum() >= 30 else span
+-    else:
+-        raise ValueError(rule)
+-    return np.r_[center,np.median(cloud[:,2])], minor, val[1]/max(val[0],1e-9), bool(rule=='T3' and near.sum()<30)
+-
+-def depth(cloud, point, rule):
+-    base = float(np.clip(point[2]-.025,.785,.835))
+-    if rule == 'Z1':
+-        return base, False
+-    dist = np.linalg.norm(cloud[:,:2]-point[:2],axis=1)
+-    local = cloud[dist<=.015]
+-    if len(local)<15:
+-        local=cloud[dist<=.025]
+-    if len(local)<15:
+-        return base, True
+-    top=np.percentile(local[:,2],90)
+-    return float(np.clip(.765+.55*max(0,top-.765),.783,max(.783,top-.008))), False
+-
+-def rotate(rot, angle):
+-    c,s=np.cos(angle),np.sin(angle)
+-    return np.array([[c,-s,0],[s,c,0],[0,0,1]]) @ rot
+-
+-def goals(tcp,rot):
+-    link=tcp-rot[:,0]*.145
+-    lifts=[round(float(x),4) for x in (max(1.06,link[2]+.14),max(1.06,link[2]+.12),1.06) if x>link[2]+.105]
+-    return link,list(dict.fromkeys(lifts))
+-
+-def grasp_pose(robot, arm, tcp, minor, ratio, align):
+-    q=np.array([.613,-.3593,.6163,.3392] if arm=='left' else [.3814,-.6197,.3785,.572])
+-    base=rot_from_quat(q/np.linalg.norm(q))
+-    if align and ratio>=1.4:
+-        delta=np.arctan2(minor[1],minor[0])-np.arctan2(base[1,1],base[0,1])
+-        options=[]
+-        for angle in (delta,delta+np.pi):
+-            rot=rotate(base,angle); wrist,_=goals(tcp,rot); quat=list(quat_wxyz(rot))
+-            check=robot.check_ik(arm,wrist,quat,details=True,kinematic=True)
+-            if check['ok']:options.append((check['joint_cost'],rot))
+-        if options:base=min(options,key=lambda x:x[0])[1]
+-    wrist,lifts=goals(tcp,base)
+-    return np.asarray(wrist),list(quat_wxyz(base)),lifts
++        i = int(np.argmax(np.diag(m)))
++        j, k = (i+1)%3, (i+2)%3
++        s = 2 * math.sqrt(max(1.e-12, 1+m[i,i]-m[j,j]-m[k,k]))
++        q = np.zeros(4)
++        q[0] = (m[k,j]-m[j,k])/s
++        q[i+1], q[j+1], q[k+1] = s/4, (m[i,j]+m[j,i])/s, (m[i,k]+m[k,i])/s
++    q = np.asarray(q)/np.linalg.norm(q)
++    return (q if q[0] >= 0 else -q).tolist()
++
++
++def rz(a):
++    a = math.radians(a)
++    c, s = math.cos(a), math.sin(a)
++    return np.array([[c,-s,0],[s,c,0],[0,0,1.]])
++
++
++def measure(b, table):
++    p = np.asarray(b['p'], dtype=float).reshape(-1)[:3]
++    c = p[:2].copy()
++    rr = b.get('radius')
++    rad = float(rr) if rr is not None and np.size(rr) == 1 else 0.
++    prior = .028 <= rad <= .14
++    top = p[2]
++    pts = np.asarray(b.get('cloud', []), dtype=float).reshape(-1,3)
++    pts = pts[np.isfinite(pts).all(axis=1)]
++    pts = pts[(pts[:,2] > table+.006) & (pts[:,2] < table+.28)]
++    if prior:
++        pts = pts[np.linalg.norm(pts[:,:2]-c,axis=1) < 1.38*rad+.008]
++    if len(pts) >= 16:
++        top = np.percentile(pts[:,2], 97)
++        rim = pts[(pts[:,2] >= top-.008) & (pts[:,2] <= top+.006), :2]
++        if len(rim) >= 12:
++            # Fit only the high band, not the asymmetric visible side of the bowl.
++            u = rim-c
++            a = np.column_stack((2*u, np.ones(len(u))))
++            sol = np.linalg.lstsq(a, (u*u).sum(1), rcond=None)[0]
++            offset = sol[:2]
++            rfit = np.percentile(np.linalg.norm(u-offset,axis=1), 67)
++            residual = np.median(abs(np.linalg.norm(u-offset,axis=1)-rfit))
++            if .026 < rfit < .135 and np.linalg.norm(offset) < (.023 if prior else .043) and residual < .006 and (not prior or abs(rad-rfit) < .019):
++                c += (.68 if prior else .92)*offset
++                rad = .32*rad+.68*rfit if prior else rfit
++                prior = True
++        if not prior:
++            rad = np.percentile(np.linalg.norm(pts[:,:2]-c,axis=1), 94)
++    if not np.isfinite(rad) or rad < .023 or rad > .15:
++        rad = .055
++    if not np.isfinite(top) or top < table+.017:
++        top = table+.054
++    return {'c':c, 'r':float(np.clip(rad,.025,.14)), 'z':float(top)}
++
++
++def look(robot, again):
++    obs = robot.observe_3d(reobserve=again)
++    ins = obs['instances']
++    explicit = [b for b in ins if 'bowl' in (str(b.get('category',''))+' '+str(b.get('name',''))).lower()]
++    if len(explicit) >= 2:
++        ins = explicit
++    return [measure(b,obs['z_table']) for b in ins], float(obs['z_table'])
++
++
++def kin(robot, arm, p, q):
++    return robot.check_ik(arm,p.tolist(),q,kinematic=True,details=True)['ok']
++
++
++def route(robot, arm, p, q, start=None):
++    if start is None:
++        return robot.check_ik(arm,p.tolist(),q,details=True)
++    return robot.check_ik(arm,p.tolist(),q,details=True,start=start)
++
++
++def go(robot, label, arm, p, q):
++    return robot.move(label,arm,p.tolist(),q)
++
++
++def pickup(s, arm, index, attempt):
++    # sign selects the wall on the opposite side without requiring a half-turn of the wrist.
++    patterns = [(0,1,10),(0,-1,6),(31,1,14),(-32,1,14),(30,-1,10),(-34,-1,10),(0,1,27),(61,1,16),(-64,1,14),(63,-1,13),(-64,-1,18),(0,1,0),(89,-1,15),(-86,1,24)]
++    off, sign, tilt = patterns[index]
++    yaw = math.radians((149 if arm=='left' else -155)+off)
++    finger_y = np.array([math.cos(yaw),math.sin(yaw)])
++    polarity = sign*(1 if arm=='left' else -1)
++    radial = polarity*finger_y
++    tilt = math.radians(tilt)
++    x = np.r_[-math.sin(tilt)*radial,-math.cos(tilt)]
++    y = np.r_[math.cos(tilt)*finger_y,-polarity*math.sin(tilt)]
++    rot = np.column_stack((x,y,np.cross(x,y)))
++    dep = [.011,.016,.009,.019][attempt%4]
++    inset = [.003,.006,.001,.007][attempt%4]
++    tcp = np.r_[s['c']+(s['r']-inset)*radial, s['z']-dep]
++    w = tcp-.145*x
++    return w, rot, quat(rot)
++
++
++def delivery(robot, arm, s, tower, table, w, rot, start, omit=()):
++    height = np.clip(s['z']-table,.032,.115)
++    first_gap = float(np.clip(.58*height,.030,.055))
++    offset = w-np.r_[s['c'],s['z']]
++    # A shallow hover is useful at the far edge of the workspace. Change yaw
++    # about the carried bowl's axis, not about the wrist location.
++    for mode in (0,1,2):
++        gap = (first_gap,max(.026,first_gap-.009),first_gap+.015)[mode]
++        lift = (max(.027,height+.014-gap),max(.018,height+.004-gap),.024)[mode]
++        for angle in (0,30,-30,60,-60,90,-90,135,-135,180):
++            if (mode,angle) in omit:
++                continue
++            yaw = rz(angle)
++            dq = quat(yaw@rot)
++            drop = np.r_[tower['c'],tower['z']+gap]+yaw@offset
++            above = drop+[0,0,lift]
++            if not kin(robot,arm,above,dq) or not kin(robot,arm,drop,dq):
++                continue
++            h = route(robot,arm,above,dq,start)
++            if h['ok'] and route(robot,arm,drop,dq,h['end'])['ok']:
++                return above,drop,dq,(mode,angle)
++    return None
++
++
++def plan(robot,s,tower,table,attempt,used):
++    preference = sorted(('left','right'),key=lambda a:(-1 if a=='left' else 1)*(-s['c'][0]-.40*tower['c'][0]))
++    h = np.clip(s['z']-table+.019,.058,.10)
++    for group in ((0,1,2,3),(4,5,6,7,8),(9,10,11,12,13)):
++        for arm in preference:
++            for idx in group:
++                if (arm,idx) in used:
++                    continue
++                w,rot,q = pickup(s,arm,idx,attempt)
++                if not kin(robot,arm,w,q):
++                    continue
++                for rise in (h,max(.041,h-.023)):
++                    high = w+[0,0,rise]
++                    if not kin(robot,arm,high,q):
++                        continue
++                    a = route(robot,arm,high,q)
++                    if not a['ok']:
++                        continue
++                    b = route(robot,arm,w,q,a['end'])
++                    if not b['ok']:
++                        continue
++                    back = route(robot,arm,high,q,b['end'])
++                    if not back['ok']:
++                        continue
++                    dest = delivery(robot,arm,s,tower,table,w,rot,back['end'])
++                    if dest is not None:
++                        return arm,idx,w,rot,q,high,dest
++                    # Another start altitude won't fix a kinematically unreachable drop.
++                    break
++    return None
++
++
++def clear_home(robot,arm,high,q):
++    go(robot,'open_clearance',arm,high,q)
++    return robot.retreat_home(arm)
++
++
++def execute(robot,s,tower,table,pr):
++    arm,idx,w,rot,q,high,dest = pr
++    robot.gripper(arm,1)
++    if not go(robot,'rim_hover',arm,high,q) or not go(robot,'rim_contact',arm,w,q):
++        return 'miss' if robot.retreat_home(arm) else 'stop'
++    robot.gripper(arm,0)
++    robot.step_joint_delta(arm,[0]*6)
++    if not go(robot,'upright_lift',arm,high,q):
++        if not go(robot,'lower_at_source',arm,w,q):
++            return 'stop'
++        robot.gripper(arm,1)
++        return 'miss' if clear_home(robot,arm,high,q) else 'stop'
++    omit = set()
++    for trial in range(4):
++        hover,drop,dq,key = dest
++        if go(robot,'tower_hover',arm,hover,dq) and go(robot,'tower_lower',arm,drop,dq):
++            robot.step_joint_delta(arm,[0]*6)
++            robot.gripper(arm,1)
++            robot.step_joint_delta(arm,[0]*6)
++            return 'placed' if clear_home(robot,arm,hover,dq) else 'stop'
++        omit.add(key)
++        if robot.remaining_steps() < 85:
++            break
++        dest = delivery(robot,arm,s,tower,table,w,rot,None,omit)
++        if dest is None:
++            break
++    if go(robot,'return_over_source',arm,high,q) and go(robot,'replace_at_source',arm,w,q):
++        robot.gripper(arm,1)
++        return 'miss' if clear_home(robot,arm,high,q) else 'stop'
++    return 'stop'
++
++
++def dist(a,b):
++    return float(np.linalg.norm(a['c']-b['c']))
++
+ 
+ def policy(robot,memory):
+-    bowls=robot.observe_3d()['instances']
+-    if len(bowls)!=3:return 'three_rims_not_resolved'
+-    base=min(bowls,key=lambda b:abs(b['p'][0]))
+-    for bowl in sorted([b for b in bowls if b is not base],key=lambda b:np.linalg.norm(np.array(b['p'][:2])-base['p'][:2])):
+-        if robot.remaining_steps()<120:return 'terminal_action_reserve'
+-        center=np.array(bowl['p']); destination=np.array(base['p'])+[0,0,.065]; choices=[]
+-        for arm in ('left','right'):
+-            radial=np.array([1.,0.] if arm=='right' else [-1.,0.])
+-            tcp=center+np.r_[radial*bowl['radius'],-.009]
+-            wrist,quat,_=grasp_pose(robot,arm,tcp,radial,3.,True);high=[*wrist[:2],max(1.02,wrist[2]+.08)]
+-            route=robot.check_ik(arm,high,quat,details=True)
+-            if route['ok'] and robot.check_ik(arm,wrist,quat,start=route['end']):choices.append((route['length'],arm,wrist,quat,high))
+-        if not choices:return 'approach_plans_rejected'
+-        _,arm,wrist,quat,high=min(choices,key=lambda c:c[:2])
+-        if not robot.move('approach',arm,high,quat):return 'approach_plans_rejected'
+-        robot.gripper(arm,1)
+-        if not robot.move('contact',arm,wrist,quat):robot.retreat_home(arm);return 'contact_rejected'
+-        robot.gripper(arm,0)
+-        def recover():
+-            if robot.move('recover_source',arm,wrist+[0,0,.08],quat):
+-                robot.gripper(arm,1);robot.retreat_home(arm)
+-            else:raise RuntimeError('no safe source path')
+-        if not robot.move('lift',arm,high,quat):recover();return 'lift_rejected'
+-        rot=rot_from_quat(quat);found=False
+-        for angle in (0,30,-30,60,-60,90,-90,180):
+-            dstrot=rotate(rot,np.deg2rad(angle));release=destination+dstrot@rot.T@(wrist-center);dq=list(quat_wxyz(dstrot))
+-            for clearance in (.08,.06,.04,.02):
+-                hover=release+[0,0,clearance];path=robot.check_ik(arm,hover,dq,details=True)
+-                if path['ok'] and robot.check_ik(arm,release,dq,start=path['end']):found=True;break
+-            if found:break
+-        if not found or not robot.move('stack_hover',arm,hover,dq) or not robot.move('stack_release_position',arm,release,dq):
+-            recover();return 'delivery_rejected'
+-        robot.step_joint_delta(arm,[0]*6);robot.gripper(arm,1)
+-        if not robot.move('stack_clear',arm,hover,dq):raise RuntimeError('open gripper clearance failed')
+-        if not robot.retreat_home(arm):return 'retreat_rejected'
+-    return 'stack_sequence_complete'
++    objs,table = look(robot,False)
++    if len(objs)!=3:
++        fresh,t = look(robot,True)
++        if len(fresh)>=len(objs):
++            objs,table = fresh,t
++    if len(objs)<2:
++        return 'insufficient_visible_rims'
++    if len(objs)>3:
++        objs = sorted(objs,key=lambda b:abs(b['r']-.058))[:3]
++    maxr = max(o['r'] for o in objs)
++    order = sorted(range(len(objs)),key=lambda i:abs(objs[i]['c'][0])+.30*max(dist(objs[i],o) for o in objs)+3.5*max(0,maxr-objs[i]['r']-.007))
++    for base in order:
++        tower = dict(objs[base])
++        anchor = tower['c'].copy()
++        pending = [i for i in range(len(objs)) if i!=base and dist(tower,objs[i])>.035]
++        pending.sort(key=lambda i:(-round(objs[i]['r']/.014), dist(tower,objs[i])))
++        used = {i:set() for i in pending}
++        attempts = {i:0 for i in pending}
++        committed = False
++        while pending and robot.remaining_steps()>=105:
++            choice = None
++            for i in pending:
++                if attempts[i]>=4:
++                    continue
++                pr = plan(robot,objs[i],tower,table,attempts[i],used[i])
++                if pr is not None:
++                    choice = i,pr
++                    break
++            if choice is None:
++                break
++            i,pr = choice
++            s = objs[i]
++            used[i].add((pr[0],pr[1]))
++            attempts[i] += 1
++            result = execute(robot,s,tower,table,pr)
++            if result=='stop':
++                return 'motion_recovery_limited'
++            fresh,_ = look(robot,True)
++            near = [o for o in fresh if np.linalg.norm(o['c']-anchor)<max(.043,.65*tower['r'])]
++            away = [o for o in fresh if not any(o is n for n in near)]
++            # Reserve detections belonging to untouched bowls before looking for a miss.
++            for j in pending:
++                if j==i or not away:
++                    continue
++                k = min(range(len(away)),key=lambda k:dist(away[k],objs[j]))
++                if dist(away[k],objs[j])<.065:
++                    objs[j] = away.pop(k)
++            rem = min(away,key=lambda o:dist(o,s)) if away else None
++            if rem is not None and (dist(rem,s)<.11 or (len(away)==1 and len(near)>0)):
++                objs[i] = rem
++            elif result=='placed':
++                pending.remove(i)
++                committed = True
++                if near:
++                    n = max(near,key=lambda o:o['z'])
++                    tower['z'] = max(tower['z']+.005,n['z'])
++                    delta = n['c']-anchor
++                    tower['c'] = anchor+delta*min(.75,.012/max(1.e-8,np.linalg.norm(delta)))
++                else:
++                    tower['z'] += .018
++            if i in pending:
++                pending.remove(i)
++                pending.append(i)
++        if not pending:
++            return 'stack_transfers_complete'
++        if committed or robot.remaining_steps()<105:
++            break
++    return 'no_further_planned_transfer'

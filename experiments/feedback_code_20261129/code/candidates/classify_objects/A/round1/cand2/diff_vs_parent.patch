@@ -1,0 +1,473 @@
+--- parent
++++ candidate
+@@ -1,232 +1,245 @@
++import math
++import itertools
+ import numpy as np
+-import math
+-from typing import Sequence
+-from collections import defaultdict, Counter
+-
+-def quat_wxyz(rot: np.ndarray) -> tuple[float, float, float, float]:
+-    """A rotation matrix as a unit quaternion [w, x, y, z] (w >= 0)."""
+-
+-    m = rot
+-    tr = m[0, 0] + m[1, 1] + m[2, 2]
+-    if tr > 0:
+-        s = math.sqrt(tr + 1.0) * 2
+-        q = (0.25 * s, (m[2, 1] - m[1, 2]) / s, (m[0, 2] - m[2, 0]) / s, (m[1, 0] - m[0, 1]) / s)
+-    elif m[0, 0] > m[1, 1] and m[0, 0] > m[2, 2]:
+-        s = math.sqrt(1.0 + m[0, 0] - m[1, 1] - m[2, 2]) * 2
+-        q = ((m[2, 1] - m[1, 2]) / s, 0.25 * s, (m[0, 1] + m[1, 0]) / s, (m[0, 2] + m[2, 0]) / s)
+-    elif m[1, 1] > m[2, 2]:
+-        s = math.sqrt(1.0 + m[1, 1] - m[0, 0] - m[2, 2]) * 2
+-        q = ((m[0, 2] - m[2, 0]) / s, (m[0, 1] + m[1, 0]) / s, 0.25 * s, (m[1, 2] + m[2, 1]) / s)
++from collections import defaultdict
++
++ARMS = ('left', 'right')
++Q = {'left': np.array([.613,-.3593,.6163,.3392]), 'right': np.array([.3814,-.6197,.3785,.572])}
++Q = {a:q/np.linalg.norm(q) for a,q in Q.items()}
++
++def norm(v):
++    return float(np.linalg.norm(v))
++
++def cloud_of(obj):
++    c = np.asarray(obj.get('cloud', []),dtype=float)
++    if not c.size or c.size % 3: return np.empty((0,3))
++    c = c.reshape(-1,3)
++    return c[np.isfinite(c).all(axis=1)]
++
++def unpack(obs):
++    items, bins = [], []
++    for o in obs['instances']:
++        p = np.asarray(o.get('p',[]),dtype=float).ravel()
++        if len(p)<3 or not np.isfinite(p[:3]).all(): continue
++        cat = o['category']
++        if cat != 'basket':
++            items.append(dict(cat=cat,xy=p[:2].copy(),p=p,raw=o))
++            continue
++        yaw = 0.
++        if len(p)>=7 and norm(p[3:7])>1e-6:
++            w,x,y,z = p[3:7]/norm(p[3:7])
++            yaw = math.atan2(2*(w*z+x*y),1-2*(y*y+z*z))
++        cs,sn = math.cos(yaw), math.sin(yaw)
++        R = np.array([[cs,-sn],[sn,cs]])
++        c = cloud_of(o)
++        d = np.asarray(o.get('d',[]),dtype=float).ravel()
++        if len(d)>=2 and np.all(np.isfinite(d[:2])) and min(d[:2])>.045:
++            h = d[:2]/2
++        elif len(c)>=6:
++            l = (c[:,:2]-p[:2])@R
++            h = .5*(np.percentile(l,99,axis=0)-np.percentile(l,1,axis=0))
++        else: h=np.array([.095,.085])
++        top = float(np.percentile(c[:,2],94)) if len(c) else float(obs['z_table'])+.065
++        bins.append(dict(xy=p[:2].copy(),R=R,h=np.clip(h,.035,.27),top=top))
++    return items,bins
++
++def update_bins(refs,seen):
++    pairs=sorted((norm(b['xy']-r['xy']),i,j) for i,r in enumerate(refs) for j,b in enumerate(seen))
++    used=set();done=set()
++    for d,i,j in pairs:
++        if d>.12: break
++        if i in used or j in done: continue
++        refs[i]=seen[j];used.add(i);done.add(j)
++    for j,b in enumerate(seen):
++        if j not in done and len(refs)<3: refs.append(b)
++
++def inside(xy,b):
++    return bool(np.all(np.abs((xy-b['xy'])@b['R'])<np.maximum(.02,b['h']-.011)))
++
++def mapping(items,bins,assigned):
++    groups=defaultdict(list)
++    for o in items:
++        if o['cat'] not in assigned: groups[o['cat']].append(o['xy'])
++    available=[i for i in range(len(bins)) if i not in assigned.values()]
++    cats=sorted(groups,key=lambda c:(-sum(any(inside(x,bins[i]) for i in available) for x in groups[c]),-len(groups[c]),c))[:len(available)]
++    if not cats:return
++    def cost(c,i):
++        b=bins[i];v=0.
++        for x in groups[c]:
++            if inside(x,b):v-=2.
++            else:
++                v+=norm(x-b['xy'])
++                if x[0]*b['xy'][0]<0:v+=1.8*min(abs(x[0]),abs(b['xy'][0]))
++        return v
++    pairs={(c,i):cost(c,i) for c in cats for i in available}
++    best=min(itertools.permutations(available,len(cats)),key=lambda ids:sum(pairs[c,i] for c,i in zip(cats,ids)))
++    assigned.update(zip(cats,best))
++
++def geometry(o,tab,tries):
++    c=cloud_of(o['raw'])
++    fg=c[(c[:,2]>tab+.002)&(c[:,2]<tab+.29)]
++    if len(fg)>=12:c=fg
++    if len(c)<4:
++        return o['xy'].copy(),float(np.clip(o['p'][2],tab+.012,tab+.075)),np.array([1.,0.]),1.,.022
++    xy=c[:,:2]; origin=np.median(xy,axis=0)
++    lo,hi=np.percentile(xy,[1,99],axis=0);keep=np.all((xy>=lo-.002)&(xy<=hi+.002),axis=1)
++    clean=xy[keep] if keep.sum()>=6 else xy
++    _,V=np.linalg.eigh(np.cov((clean-origin).T))
++    uv=(xy-origin)@V
++    low,high=np.percentile(uv,[3,97],axis=0); width,length=np.maximum(high-low,.002)
++    mid=.5*(low+high)
++    if tries>=2: mid[1]+=(.10 if tries%2==0 else -.10)*length
++    strip=uv[np.abs(uv[:,1]-mid[1])<max(.011,.14*length),0]
++    if len(strip)>=6:mid[0]=np.mean(np.percentile(strip,[6,94]))
++    center=origin+V@mid
++    if tries==1:center=.7*center+.3*np.mean(np.percentile(xy,[3,97],axis=0),axis=0)
++    r=np.linalg.norm(xy-center,axis=1)
++    local=c[r<=.016,2]
++    if len(local)<10:local=c[r<=.027,2]
++    top=float(np.percentile(local if len(local)>=4 else c[:,2],90))
++    height=max(.012,top-tab)
++    z=tab+np.clip(.51*height-(.004 if tries%2 else 0.),.011,min(.085,max(.012,height-.005)))
++    return center,float(z),V[:,0],float(length/width),float(np.clip(.5*max(width,length),.012,.067))
++
++def yawed(q,t):
++    c,s=math.cos(t/2),math.sin(t/2);w,x,y,z=q
++    return np.array([c*w-s*z,c*x-s*y,c*y+s*x,c*z+s*w])
++
++def offset(q):
++    w,x,y,z=q
++    return .145*np.array([1-2*(y*y+z*z),2*(x*y+w*z),2*(x*z-w*y)])
++
++def rotations(a,minor,ratio,n):
++    q=Q[a];w,x,y,z=q
++    theta=math.atan2(minor[1],minor[0])-math.atan2(1-2*(x*x+z*z),2*(x*y-w*z))
++    theta=(theta+math.pi/2)%math.pi-math.pi/2
++    if ratio>1.33:
++        opt=[(yawed(q,theta),0.),(yawed(q,theta+math.pi),.02)]
++        if abs(theta)>.16:opt.append((q,.12 if ratio<1.8 else .55))
+     else:
+-        s = math.sqrt(1.0 + m[2, 2] - m[0, 0] - m[1, 1]) * 2
+-        q = ((m[1, 0] - m[0, 1]) / s, (m[0, 2] + m[2, 0]) / s, (m[1, 2] + m[2, 1]) / s, 0.25 * s)
+-    n = math.sqrt(sum(v * v for v in q))
+-    q = tuple(v / n for v in q)
+-    return q if q[0] >= 0 else tuple(-v for v in q)
+-
+-def rot_from_quat(q: Sequence[float]) -> np.ndarray:
+-    """[w, x, y, z] to a rotation matrix."""
+-
+-    w, x, y, z = (float(v) for v in q)
+-    n = math.sqrt(w * w + x * x + y * y + z * z)
+-    w, x, y, z = w / n, x / n, y / n, z / n
+-    return np.array(
+-        [
+-            [1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w)],
+-            [2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w)],
+-            [2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)],
+-        ]
+-    )
+-def target(cloud, rule):
+-    xy = cloud[:, :2]
+-    mean = xy.mean(0)
+-    val, vec = np.linalg.eigh(np.cov((xy-mean).T))
+-    major, minor = vec[:, 1], vec[:, 0]
+-    uv = (xy - mean) @ vec
+-    mid = np.percentile(uv[:, 1], [2, 98]).mean()
+-    near = abs(uv[:, 1] - mid) <= .015
+-    span = np.percentile(xy, [2, 98], axis=0).mean(0)
+-    if rule == 'T0':
+-        center = np.median(xy, axis=0)
+-    elif rule == 'T1':
+-        center = span
+-    elif rule == 'T3':
+-        center = mean + mid * major + np.median(uv[near, 0]) * minor if near.sum() >= 30 else span
+-    else:
+-        raise ValueError(rule)
+-    return np.r_[center,np.median(cloud[:,2])], minor, val[1]/max(val[0],1e-9), bool(rule=='T3' and near.sum()<30)
+-
+-def depth(cloud, point, rule):
+-    base = float(np.clip(point[2]-.025,.785,.835))
+-    if rule == 'Z1':
+-        return base, False
+-    dist = np.linalg.norm(cloud[:,:2]-point[:2],axis=1)
+-    local = cloud[dist<=.015]
+-    if len(local)<15:
+-        local=cloud[dist<=.025]
+-    if len(local)<15:
+-        return base, True
+-    top=np.percentile(local[:,2],90)
+-    return float(np.clip(.765+.55*max(0,top-.765),.783,max(.783,top-.008))), False
+-
+-def rotate(rot, angle):
+-    c,s=np.cos(angle),np.sin(angle)
+-    return np.array([[c,-s,0],[s,c,0],[0,0,1]]) @ rot
+-
+-def goals(tcp,rot):
+-    link=tcp-rot[:,0]*.145
+-    lifts=[round(float(x),4) for x in (max(1.06,link[2]+.14),max(1.06,link[2]+.12),1.06) if x>link[2]+.105]
+-    return link,list(dict.fromkeys(lifts))
+-
+-def grasp_pose(robot, arm, tcp, minor, ratio, align):
+-    q=np.array([.613,-.3593,.6163,.3392] if arm=='left' else [.3814,-.6197,.3785,.572])
+-    base=rot_from_quat(q/np.linalg.norm(q))
+-    if align and ratio>=1.4:
+-        delta=np.arctan2(minor[1],minor[0])-np.arctan2(base[1,1],base[0,1])
+-        options=[]
+-        for angle in (delta,delta+np.pi):
+-            rot=rotate(base,angle); wrist,_=goals(tcp,rot); quat=list(quat_wxyz(rot))
+-            check=robot.check_ik(arm,wrist,quat,details=True,kinematic=True)
+-            if check['ok']:options.append((check['joint_cost'],rot))
+-        if options:base=min(options,key=lambda x:x[0])[1]
+-    wrist,lifts=goals(tcp,base)
+-    return np.asarray(wrist),list(quat_wxyz(base)),lifts
+-def normalized(values):
+-    vector = np.asarray(values, dtype=float)
+-    return (vector / np.linalg.norm(vector)).tolist()
+-
+-def planar_inside(item, basket):
+-    w, x, y, z = normalized(basket['p'][3:])
+-    dx, dy = np.asarray(item['p'][:2])-basket['p'][:2]
+-    lx = (1-2*(y*y+z*z))*dx + 2*(x*y+w*z)*dy
+-    ly = 2*(x*y-w*z)*dx + (1-2*(x*x+z*z))*dy
+-    return abs(lx) < basket['d'][0]/2-.012 and abs(ly) < basket['d'][1]/2-.012
+-
+-def distance(a, b):
+-    return sum((a['p'][i]-b['p'][i])**2 for i in (0,1))
+-
+-def initial_assignments(items, baskets, inside):
+-    by_category = defaultdict(list)
+-    for item in items:
+-        by_category[item['category']].append(item)
+-    anchors = defaultdict(list)
+-    for index, basket in enumerate(baskets):
+-        occupants = {item['category'] for item in items if inside(item, basket)}
+-        if len(occupants) == 1:
+-            anchors[next(iter(occupants))].append(index)
+-    order = sorted(by_category, key=lambda cat: (not anchors[cat], -len(by_category[cat]),
+-                    -np.mean([item.get('confidence', 0.) for item in by_category[cat]]), cat))
+-    assigned = {}
+-    for cat in order[:len(baskets)]:
+-        available = set(range(len(baskets))) - set(assigned.values())
+-        options = sorted(available.intersection(anchors[cat])) or sorted(available)
+-        assigned[cat] = min(options, key=lambda i: np.mean([distance(item, baskets[i]) for item in by_category[cat]]))
+-    return assigned
+-def neighbor(record, cat, xy):
+-    return record['category'] == cat and sum((a-b)**2 for a,b in zip(record['xy'],xy)) < .0016
+-
+-def assignments_now(current, baskets, assigned, inside):
+-    items = [o for o in current if o['category'] != 'basket']
+-    visible = sorted((o for o in current if o['category']=='basket'),key=lambda o:tuple(o['p'][:2]))
+-    def dist(a,b):
+-        return sum((a['p'][i]-b['p'][i])**2 for i in (0,1))
+-    available = {}
+-    for b in visible:
+-        indices = [i for i, ref in enumerate(baskets) if dist(ref,b)<.0025]
+-        if not indices:
+-            indices = [len(baskets)]
+-            baskets.append(b)
+-        if len(indices)==1 and indices[0] not in assigned.values():
+-            available[indices[0]] = b
+-    pending = {o['category'] for o in items} - set(assigned)
+-    added = {}
+-    empty = {}
+-    for i,b in sorted(available.items()):
+-        occupants = {o['category'] for o in items if inside(o,b)}
+-        if not occupants:
+-            empty[i] = b
+-        elif len(occupants)==1 and occupants <= pending:
+-            cat = occupants.pop()
+-            added[cat] = assigned[cat] = i
+-            pending.remove(cat)
+-    while empty and pending:
+-        options=[]
+-        for cat in pending:
+-            group = [o for o in items if o['category']==cat]
+-            for i,b in empty.items():
+-                options.append((sum(dist(o,b) for o in group)/len(group),cat,i))
+-        _,cat,i = min(options)
+-        added[cat] = assigned[cat] = i
+-        pending.remove(cat)
+-        del empty[i]
+-    return added
+-
+-def depth_c7(cloud, point, base):
+-    distance=np.linalg.norm(cloud[:,:2]-point[:2],axis=1)
+-    local=cloud[distance<=.015]
+-    if len(local)<15:
+-        local=cloud[distance<=.025]
+-    if len(local)<15:
+-        return base
+-    top=float(np.percentile(local[:,2],90))
+-    h=max(0.,top-.765)
+-    if h>=.025:
+-        return base
+-    return float(np.clip(.765+.50*h,.777,max(.777,top-.006)))
++        opt=[(q,0.),(yawed(q,math.pi/2 if n%2 else -math.pi/2),.10 if not n else -.025)]
++    return opt
++
++def arm_cost(a,x,b,where,last):
++    sign=-1 if a=='left' else 1
++    start=where.get(a)
++    if start is None:start=np.array([.30*sign,-.38])
++    return (.62*norm(start-x)+2.1*max(0.,-sign*x[0]-.035)+2.3*max(0.,-sign*b['xy'][0]-.045)
++            +(.115 if last is not None and last!=a else 0.))
++
++def release_sites(a,b,tab,z,rad,occupied):
++    sign=-1 if a=='left' else 1
++    room=np.maximum(.0,b['h']-.014-rad)
++    pts=[]
++    for u,v in [(0,0),(-.78,-.75),(.78,-.75),(-.78,.75),(.78,.75),(0,-.80),(-.85,0),(.85,0),(0,.80)]:
++        pt=b['xy']+b['R']@(room*np.array([u,v]))
++        if any(norm(pt-p)<.003 for _,p in pts):continue
++        clear=min([norm(pt-p) for p in occupied]+[.2])
++        reach=norm(pt-np.array([sign*.32,-.48]))
++        score=.37*reach+3.*max(0.,.025+rad-clear)+.035*(abs(u)+abs(v))*rad
++        pts.append((score,pt))
++    lip=np.clip(b['top'],tab+.035,tab+.145)
++    tcpz=float(np.clip(lip+(z-tab)+.016,tab+.092,tab+.218))
++    return [np.r_[pt,tcpz] for _,pt in sorted(pts,key=lambda s:s[0])]
++
++def kin(robot,a,p,q):
++    return robot.check_ik(a,p.tolist(),q.tolist(),kinematic=True,details=True)
++
++def plan(robot,a,g,b,tab,tries,occ):
++    center,z,minor,ratio,rad=g; tcp=np.r_[center,z]
++    options=[]
++    for q,penalty in rotations(a,minor,ratio,tries):
++        w=tcp-offset(q); high=w.copy();high[2]=max(tab+.250,w[2]+.064)
++        k=kin(robot,a,w,q)
++        if not k['ok'] or not kin(robot,a,high,q)['ok']:continue
++        options.append((penalty+.045*float(k['joint_cost']),w,high,q))
++    sites=release_sites(a,b,tab,z,rad,occ)
++    for _,w,high,q in sorted(options,key=lambda s:s[0]):
++        dest=[]
++        for dp in sites:
++            angles=[q] if abs(np.dot(q,Q[a]))>.999 else [q,Q[a]]
++            for dq in angles:
++                d=dp-offset(dq)
++                if kin(robot,a,d,dq)['ok']:
++                    dest.append((d,dq,dp[:2]));break
++            if len(dest)>=3:break
++        if dest and robot.check_ik(a,high.tolist(),q.tolist()):return w,high,q,dest
++    return None
++
++def move(robot,label,a,p,q):
++    return robot.move(label,a,p.tolist(),q.tolist())
+ 
+ def policy(robot,memory):
+-    visible=robot.observe_3d()['instances']
+-    baskets=sorted([x for x in visible if x['category']=='basket'],key=lambda x:tuple(x['p'][:2]))
+-    assigned=initial_assignments([x for x in visible if x['category']!='basket'],baskets,planar_inside)
+-    records=[]
+-    directions={a:normalized(q) for a,q in [('left',[.613,-.3593,.6163,.3392]),('right',[.3814,-.6197,.3785,.572])]}
+-    for turn in range(8):
+-        if robot.remaining_steps()<=30:break
+-        scene=robot.observe_3d()['instances'];assignments_now(scene,baskets,assigned,planar_inside)
++    obs=robot.observe_3d(); bins=[]; assigned={}; history=[]; land=defaultdict(list)
++    where={a:None for a in ARMS}; last=None; open_cmd={a:False for a in ARMS}
++    dirty=set(); verified_idle=False
++    def park(a):
++        if a in dirty and robot.retreat_home(a):
++            dirty.discard(a);where[a]=None
++    def openg(a,force=False):
++        if force or (not open_cmd[a] and robot.opening(a)<.86):robot.gripper(a,1)
++        open_cmd[a]=True
++    for turn in range(36):
++        if robot.remaining_steps()<18:break
++        if turn:obs=robot.observe_3d(reobserve=True)
++        tab=float(obs['z_table']);items,seen=unpack(obs);update_bins(bins,seen);mapping(items,bins,assigned)
+         choices=[]
+-        for item in scene:
+-            cat=item['category'];xy=item['p'][:2]
++        for o in items:
++            cat=o['cat'];x=o['xy']
+             if cat not in assigned:continue
+-            past=[r for r in records if neighbor(r,cat,xy)]
+-            if len(past)>=2 or any((r['deposited'] and r['opening']>=.020) or r['cooldown']>turn for r in past):continue
+-            hits=[b for b in scene if b['category']=='basket' and distance(b,baskets[assigned[cat]])<.0025]
+-            if len(hits)==1 and not planar_inside(item,hits[0]):choices.append((distance(item,hits[0]),item,hits[0]))
+-        if not choices:break
+-        _,item,basket=min(choices,key=lambda t:t[0])
+-        cat=item['category'];xy=item['p'][:2];bx,by=basket['p'][:2]
+-        cloud=np.asarray(item['cloud'])
+-        for attempt in range(2):
+-            rec={'category':cat,'xy':xy,'deposited':False,'opening':0.,'cooldown':0};records.append(rec)
+-            if not len(cloud):rec['cooldown']=turn+2;break
+-            point,minor,ratio,_=target(cloud,'T3');z=depth_c7(cloud,point,depth(cloud,point,'Z2')[0])
+-            if attempt:z=max(.776,z-.004)
+-            tcp=np.r_[point[:2],z];preferred='left' if xy[0]+bx<0 else 'right'
+-            for arm in (preferred,'left' if preferred=='right' else 'right'):
+-                wrist,quat,_=grasp_pose(robot,arm,tcp,minor,ratio,True);high=[*wrist[:2],max(1.02,wrist[2]+.08)]
+-                if robot.move('approach',arm,high,quat):break
+-            else:rec['cooldown']=turn+2;break
+-            robot.gripper(arm,1)
+-            if robot.move('contact',arm,wrist,quat):
+-                robot.preclose_servo(arm,wrist,quat,max_steps=8);robot.steady_close(arm)
+-                if robot.move('lift',arm,wrist+[0,0,.03],quat,slow=True) and robot.move('lift',arm,high,quat):
+-                    if robot.opening(arm)<.012:
+-                        robot.gripper(arm,1)
+-                        if sum(neighbor(r,cat,xy) for r in records)==1:continue
+-                        robot.retreat_home(arm);break
+-                    off=-.065 if arm=='left' else .065
+-                    dests=([[bx+off,by-.035,.99],[bx+off,by-.055,.99]] if abs(bx)<.1 else [[bx-.015,by-.015,1.00],[bx-.0175,by-.035,1.01]])
+-                    for dest in dests:
+-                        if robot.move('transport',arm,dest,directions[arm]):
+-                            rec['opening']=robot.opening(arm);robot.gripper(arm,1)
+-                            rec['deposited']=True;break
+-                    if rec['deposited']:robot.retreat_home(arm);break
+-            rec['cooldown']=turn+2
+-            if robot.opening(arm)<.82:
+-                if not robot.move('recover_above_source',arm,high,quat):raise RuntimeError('safe source recovery rejected')
+-                robot.gripper(arm,1)
+-            robot.retreat_home(arm);break
+-    for arm in ('left','right'):
+-        if robot.opening(arm)<.82:robot.gripper(arm,1)
+-        state=robot.observe_3d()['state']
+-        if max(abs(np.asarray(state[arm+'_arm_joint_state'])-state['initial'][arm]))>.08:robot.retreat_home(arm)
++            bi=assigned[cat];b=bins[bi]
++            if inside(x,b):continue
++            past=[r for r in history if r[0]==cat and norm(x-r[1])<.039]
++            n=len(past)
++            if n>=4:continue
++            arms=sorted(ARMS,key=lambda a:arm_cost(a,x,b,where,last)+(.48 if n and past[-1][2]==a and past[-1][3]=='route' else 0.))
++            near=min([norm(x-j['xy']) for j in items if j is not o]+[.4])
++            pri=arm_cost(arms[0],x,b,where,last)+.82*norm(x-b['xy'])+.64*n+1.5*max(.0,.075-near)
++            choices.append((pri,o,b,bi,n,arms))
++        chosen=None
++        for _,o,b,bi,n,arms in sorted(choices,key=lambda s:s[0]):
++            occ=[j['xy'] for j in items if j is not o and inside(j['xy'],b)]+land[bi]
++            g=geometry(o,tab,n)
++            for a in arms:
++                p=plan(robot,a,g,b,tab,n,occ)
++                if p is not None:
++                    chosen=o,bi,a,p;break
++            if chosen is not None:break
++        if chosen is None:
++            if verified_idle:break
++            for a in list(ARMS):park(a)
++            last=None;verified_idle=True;continue
++        verified_idle=False;o,bi,a,p=chosen;w,high,q,dests=p
++        if last is not None and last!=a and where[last] is not None:
++            x=where[last];sg=-1 if last=='left' else 1
++            if min(norm(x-o['xy']),norm(x-dests[0][2]))<.22 or x[0]*sg<.035:park(last)
++        last=a;dirty.add(a);rec=[o['cat'],o['xy'].copy(),a,'route'];history.append(rec)
++        if not move(robot,'approach',a,high,q):
++            park(a);continue
++        where[a]=high[:2].copy();openg(a)
++        if not move(robot,'contact',a,w,q):
++            park(a);continue
++        robot.preclose_servo(a,w.tolist(),q.tolist(),max_steps=5)
++        robot.steady_close(a);open_cmd[a]=False;rec[3]='grasp'
++        if not move(robot,'lift',a,high,q):
++            up=w.copy();up[2]+=.035
++            if not move(robot,'lift',a,up,q) or not move(robot,'lift',a,high,q):
++                openg(a,True);park(a);continue
++        if robot.opening(a)<.009:
++            openg(a,True);continue
++        released=False
++        for d,dq,pt in dests:
++            if move(robot,'transport',a,d,dq):
++                openg(a,True);land[bi].append(pt.copy());where[a]=d[:2].copy()
++                rec[3]='release';released=True;break
++        if not released:
++            rec[3]='route'
++            if move(robot,'recover_above_source',a,high,q):
++                openg(a,True);park(a)
++            else:
++                park(a);openg(a,True)
++    for a in ARMS:
++        if a in dirty and robot.remaining_steps()>0:
++            if not open_cmd[a]:openg(a)
++            park(a)
+     return 'program_complete'

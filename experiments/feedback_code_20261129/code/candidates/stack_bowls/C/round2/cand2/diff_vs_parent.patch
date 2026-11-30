@@ -1,0 +1,154 @@
+--- parent
++++ candidate
+@@ -3,7 +3,6 @@
+ 
+ 
+ def quat(R):
+-    # Pick the largest quaternion component to avoid a division near zero.
+     a,b,c = R[0]
+     d,e,f = R[1]
+     g,h,i = R[2]
+@@ -16,13 +15,12 @@
+ 
+ def bowls(obs):
+     out = []
+-    for obj in obs['instances']:
++    for obj in obs.get('instances',[]):
+         p = np.asarray(obj['p'],float).copy()
+         cloud = np.asarray(obj['cloud'],float)
+         if p.shape != (3,) or not np.isfinite(p).all():
+             continue
+         r = float(np.clip(obj.get('radius',.072),.058,.087))
+-        # Use just the upper annulus, not the box extrema (which can include an arm).
+         if cloud.ndim==2 and len(cloud)>60:
+             xy = cloud[:,:2]
+             rr = np.linalg.norm(xy-p[:2],axis=1)
+@@ -65,9 +63,8 @@
+     up = np.array([0.,0.,1.])
+     a = math.radians(tilt)
+     x = -math.sin(a)*u-math.cos(a)*up
+-    y = (math.cos(a)*u-math.sin(a)*up)*(-s)*( -1 if flip else 1 )
++    y = (math.cos(a)*u-math.sin(a)*up)*(-s)*(-1 if flip else 1)
+     R = np.column_stack((x,y,np.cross(x,y)))
+-    # TCP at the wall below the lip. Tool x follows the wall down and inward.
+     tcp = p+(r-.009-extra*.002)*u-(.018+extra*.002)*up
+     return tcp-.145*x,quat(R)
+ 
+@@ -88,7 +85,6 @@
+         if start is None:
+             return robot.check_ik(arm,pt,q,details=True)
+         return robot.check_ik(arm,pt,q,start=start,details=True)
+-    # Usually use the ipsilateral arm. A central source can be taken with either.
+     arms=sorted(('left','right'),key=lambda a:max(abs(p[0]-.34*side(a)),abs(dest[0]-.34*side(a)))+.25*abs(p[0]-.34*side(a)))
+     modes=[(29,False),(42,False),(15,False),(29,True),(5,False),(42,True)]
+     if variant:
+@@ -100,25 +96,23 @@
+             s=side(arm)
+             if min(s*p[0],s*dest[0])<-.235:
+                 continue
+-            aa=angles(arm,p)
+-            bb=angles(arm,dest)
+-            # Discard unreachable delivery orientations before testing pickup routes.
+             land=[]
+-            for b in bb:
++            for b in angles(arm,dest):
+                 dp,dq=pose(arm,dest,r,b,tilt,flip,variant)
+                 if not kin(arm,dp,dq):
+                     continue
+-                for clearance in (.042,.023):
+-                    hp=above(dp,clearance if delta>.02 else .075)
++                for clearance in ((.042,.023) if delta>.02 else (.075,)):
++                    hp=above(dp,clearance)
+                     if kin(arm,hp,dq):
+                         land.append((b,dp,dq,hp))
+                         break
+             if not land:
+                 continue
+-            for a in aa:
++            for a in angles(arm,p):
+                 wp,q=pose(arm,p,r,a,tilt,flip,variant)
+                 if not kin(arm,wp,q):
+                     continue
++                ordered=sorted(land,key=lambda v:abs(v[0]-a))
+                 for height in (.083,.060,.045):
+                     high=above(wp,height)
+                     if not kin(arm,high,q):
+@@ -132,11 +126,10 @@
+                     lift=route(arm,high,q,contact['end'])
+                     if not lift['ok']:
+                         continue
+-                    for b,dp,dq,hp in sorted(land,key=lambda v:abs(v[0]-a)):
++                    for b,dp,dq,hp in ordered:
+                         hov=route(arm,hp,dq,lift['end'])
+                         if hov['ok'] and route(arm,dp,dq,hov['end'])['ok']:
+-                            return (arm,wp,q,high,hp,dq,dp)
+-                    break
++                            return arm,wp,q,high,hp,dq,dp
+     return None
+ 
+ 
+@@ -153,7 +146,6 @@
+     robot.gripper(arm,0)
+     robot.steady_close(arm)
+     if not go('lift',high,q) or not go('stack_hover',hp,dq) or not go('stack_release_position',dp,dq):
+-        # Don't release at an arbitrary point on the transport path.
+         if go('recover_source',high,q) and go('recover_lower',wp,q):
+             robot.gripper(arm,1)
+             go('recover_clear',high,q)
+@@ -175,37 +167,31 @@
+ 
+ 
+ def choose(robot,items,cache):
+-    # A base near the front of the overlap region tends to admit both wrists.
+     order=sorted(range(3),key=lambda j:abs(items[j][0][0])+.90*max(0.,items[j][0][1]+.18)+.16*sum(dist(items[j],b) for b in items))
+     partial=None
+     for rank,j in enumerate(order):
+         base=items[j]
+-        rest=sorted([items[k] for k in range(3) if k!=j],key=lambda v:-dist(v,base))
+-        first=search(robot,rest[0],base,.041,cache,short=(rank!=0))
+-        if first is None:
+-            rest.reverse()
+-            first=search(robot,rest[0],base,.041,cache,short=True)
+-        if first is None:
+-            continue
+-        if partial is None:
+-            partial=(base,rest,[first,None])
+-        second=search(robot,rest[1],base,.061,cache,short=(rank!=0))
+-        if second is not None:
+-            return base,rest,[first,second]
++        preferred=sorted([items[k] for k in range(3) if k!=j],key=lambda v:-dist(v,base))
++        for rev,rest in enumerate((preferred,preferred[::-1])):
++            first=search(robot,rest[0],base,.041,cache,short=bool(rank or rev))
++            if first is None:
++                continue
++            if partial is None:
++                partial=(base,rest,[first,None])
++            second=search(robot,rest[1],base,.061,cache,short=bool(rank))
++            if second is not None:
++                return base,rest,[first,second]
+     return partial
+ 
+ 
+ def policy(robot,memory):
+-    obs=robot.observe_3d()
+-    items=bowls(obs)
++    items=bowls(robot.observe_3d())
+     if len(items)!=3:
+         items=bowls(robot.observe_3d(reobserve=True))
+     if len(items)!=3:
+         return 'three_rims_not_resolved'
+     cache={}
+     choice=choose(robot,items,cache)
+-    # If neither outer source can use a common base where it stands, reposition
+-    # one empty base to a clear, shared workspace before building the tower.
+     if (choice is None or choice[2][1] is None) and robot.remaining_steps()>570:
+         done=False
+         for cx,cy in ((0.,-.19),(.015,-.255),(-.07,-.18)):
+@@ -248,7 +234,6 @@
+             if plan is None or not execute(robot,plan):
+                 return 'transfer_rejected'
+             seen=bowls(robot.observe_3d(reobserve=True))
+-            # Only retry a definite isolated rim, never pinch into a possible stack.
+             missed=[v for v in seen if dist(v,base)>.108 and (k==1 or dist(v,rest[1])>.095) and abs(v[0][2]-src[0][2])<.021]
+             if missed:
+                 if attempt==1:
