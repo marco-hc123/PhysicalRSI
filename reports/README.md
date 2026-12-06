@@ -1,5 +1,7 @@
 # 报告与汇报材料
 
+**本周已结题 · 12 月 2–3 日。** 12 月 2–3 日完成抓取泛化、分类失分诊断与三任务反馈模态消融，可逐布局核对父策略及 A、B、C、D 四组。 [实验说明、代码与原生成绩](../experiments/feedback_modalities_20261203/README.md)
+
 给汇报读者的入口是[五期阶段汇报原稿与页码索引](presentations/README.md)。最后一期把抓取泛化与分类、叠碗的代码自改进放在一起比较。[11 月 29 日结果与证据](../experiments/feedback_code_20261129/README.md)
 
 11 月 16–22 日可从[抓取正式布局图](../experiments/task_transfer_20261122/figures/01_pickup_formal.png)、[十版本筛选图](../experiments/task_transfer_20261122/figures/02_pickup_screen.png)和[分类正式布局图](../experiments/task_transfer_20261122/figures/03_classify_formal.png)查阅两项任务的结果与分母。[W47 实验与逐回合证据](../experiments/task_transfer_20261122/README.md)

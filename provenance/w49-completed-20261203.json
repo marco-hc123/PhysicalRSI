@@ -1,0 +1,163 @@
+{
+  "package_sha256": "3c59d52bea797c25e147d174dcdce90c766738d49961d2597f5fdc455e1a9527",
+  "closure": {
+    "stage": "COMPLETE",
+    "updated": "2026-12-03T20:33:05.326734+08:00",
+    "new_valid_native": 299,
+    "remaining_new_logical": 0
+  },
+  "members": {
+    "experiments/feedback_modalities_20261203/scores.csv": {
+      "sha256": "b5bc0cdcc22ba44f4f813713a4f37ca7b8757695310bd077e1ed42d5e8a59c65",
+      "source": "02_Data/留出与未见组别成绩.csv"
+    },
+    "experiments/feedback_modalities_20261203/paired-effects.csv": {
+      "sha256": "f6cc8475dc3f7dcbec67b94e0e744e97251891c2929066e26b833e14e1ef0186",
+      "source": "02_Data/共同布局配对效应.csv"
+    },
+    "experiments/feedback_modalities_20261203/generalization-gap.csv": {
+      "sha256": "bdf986c7001c5ac0e4ab2ee5d47d3b79e73dd968c0128908282ae1e39acb01a8",
+      "source": "04_Evidence/threepart/part2/attribution/generalization-gap.csv"
+    },
+    "experiments/feedback_modalities_20261203/feedback-conditions.png": {
+      "sha256": "e2864e00e43bd1510ef8ac83ebb94ce8d183efadcdbceac181e67ba2c103ade1",
+      "source": "01_Figures/01_feedback_conditions.png"
+    },
+    "experiments/feedback_modalities_20261203/generalization-gap.png": {
+      "sha256": "176eb89d2c9613a02fad1d007b9a7f26069268d61663a4b3ec4aa6238f20e20f",
+      "source": "01_Figures/04_generalization_gap.png"
+    },
+    "experiments/feedback_modalities_20261203/layouts.csv": {
+      "sha256": "79ba0e8435827d3ac50c3c504569da5edc6e3a500a8c334110305eef78c11ab8",
+      "source": "04_Evidence/threepart/part3/summary/factorial-2x2-paired.csv"
+    },
+    "experiments/feedback_modalities_20261203/development.csv": {
+      "sha256": "6430ae14413b04468ccc3e81e8232d7bdc9659d6d440a7fe2f3414249b306b47",
+      "source": "04_Evidence/threepart/part3/summary/factorial-2x2-dev-table.csv"
+    },
+    "experiments/feedback_modalities_20261203/diagnostics.csv": {
+      "sha256": "b823201111742737704df1b5dad9486d25ea4076abff03bd85f8715809e18089",
+      "source": "04_Evidence/threepart/part2/attribution/B-underperformance-slices.csv"
+    },
+    "experiments/feedback_modalities_20261203/code/general_pickup/A/round1/cand1/policy.py": {
+      "sha256": "30f35f0bb9bc1973a7db0fd423d3ca4bc6f9fb715e57e4cad1a1f48149639269",
+      "source": "05_Methods/proposals/Q001/policy.py"
+    },
+    "experiments/feedback_modalities_20261203/code/general_pickup/A/round1/cand2/policy.py": {
+      "sha256": "da8527e1f33e1078ee85e2ac95b7bb8290ec7e5778dd803d94459277bb5de230",
+      "source": "05_Methods/proposals/Q002/policy.py"
+    },
+    "experiments/feedback_modalities_20261203/code/general_pickup/A/round2/cand1/policy.py": {
+      "sha256": "7ba7d5b4f1848a4ac8b4d8a52a1101fadee5e65e3393c845e8fc3b5bbc5cd99f",
+      "source": "05_Methods/proposals/Q003/policy.py"
+    },
+    "experiments/feedback_modalities_20261203/code/general_pickup/A/round2/cand2/policy.py": {
+      "sha256": "dca885fe016c1e740a1bd066de5572eb8467d9328e34bf19b2ac3ce65a75f8eb",
+      "source": "05_Methods/proposals/Q004/policy.py"
+    },
+    "experiments/feedback_modalities_20261203/code/general_pickup/B/round1/cand1/policy.py": {
+      "sha256": "f740dde8781c055930c23da32536fad8c92b373e178e635ad05693946249cc42",
+      "source": "05_Methods/proposals/Q005/policy.py"
+    },
+    "experiments/feedback_modalities_20261203/code/general_pickup/B/round1/cand2/policy.py": {
+      "sha256": "ffc7d21a493875248042ba04b67c82bad2c2bbc4038936fc0da1165fea3a0c1c",
+      "source": "05_Methods/proposals/Q006/policy.py"
+    },
+    "experiments/feedback_modalities_20261203/code/general_pickup/B/round2/cand1/policy.py": {
+      "sha256": "6adbc5952ac2d2d7f290c57392acf7ff8dc37fe50eac0fed052972f0386ad5e9",
+      "source": "05_Methods/proposals/Q007/policy.py"
+    },
+    "experiments/feedback_modalities_20261203/code/general_pickup/B/round2/cand2/policy.py": {
+      "sha256": "69a262d90702cba21296dd15c88be60d11a19196e5c6d6d43e4b1919ceebfd79",
+      "source": "05_Methods/proposals/Q008/policy.py"
+    },
+    "experiments/feedback_modalities_20261203/code/general_pickup/C/round1/cand1/policy.py": {
+      "sha256": "77f98ecbb85511948c80a6ad0a1f43c1698ee8028995c7cb5f2cac5f03de0554",
+      "source": "05_Methods/proposals/Q009/policy.py"
+    },
+    "experiments/feedback_modalities_20261203/code/general_pickup/C/round1/cand2/policy.py": {
+      "sha256": "ad15dcf7888e82c1f1f170e6d3f9b25e85442f43f73cf7ded23183fda0949501",
+      "source": "05_Methods/proposals/Q010/policy.py"
+    },
+    "experiments/feedback_modalities_20261203/code/general_pickup/C/round2/cand1/policy.py": {
+      "sha256": "4f509ed6377f41a72508fb149e9f07b8f398f734d85f1be92f37c43f59488d5f",
+      "source": "05_Methods/proposals/Q011/policy.py"
+    },
+    "experiments/feedback_modalities_20261203/code/general_pickup/C/round2/cand2/policy.py": {
+      "sha256": "ed9ba7a5120d1ba566b0242f21c1ebc084c26a65fefbacf7c2d74d7f6286a493",
+      "source": "05_Methods/proposals/Q012/policy.py"
+    },
+    "experiments/feedback_modalities_20261203/code/classify_objects/D/round1/cand1/policy.py": {
+      "sha256": "ad798a3a2eb550cffcaf7d4b9d5162c359f10b5a7a11e248c04e55c92e0bdea2",
+      "source": "05_Methods/proposals/Q013/policy.py"
+    },
+    "experiments/feedback_modalities_20261203/code/classify_objects/D/round1/cand2/policy.py": {
+      "sha256": "63de81474c56a4dbd3f9e8b830e9658a9a30a9a6b5a692d45f6774eee4a2958c",
+      "source": "05_Methods/proposals/Q014/policy.py"
+    },
+    "experiments/feedback_modalities_20261203/code/classify_objects/D/round2/cand1/policy.py": {
+      "sha256": "5c049711a5487be26f9e951c7119a8435a3369b678cb05b23fddd947de914639",
+      "source": "05_Methods/proposals/Q015/policy.py"
+    },
+    "experiments/feedback_modalities_20261203/code/classify_objects/D/round2/cand2/policy.py": {
+      "sha256": "34c4b05bd0c53c280f9daf6a3b01d83acd3ce98fc3847f2ca5859c265bf74281",
+      "source": "05_Methods/proposals/Q016/policy.py"
+    },
+    "experiments/feedback_modalities_20261203/code/general_pickup/D/round1/cand1/policy.py": {
+      "sha256": "cb78f7e203a95a17dd01a20dd0b8e2b261dcfe135ed07bbd97d7696ca8731d87",
+      "source": "05_Methods/proposals/Q017/policy.py"
+    },
+    "experiments/feedback_modalities_20261203/code/general_pickup/D/round1/cand2/policy.py": {
+      "sha256": "b2b0db05e1b48e22222ca428790166cc0d3a9e2922623db39945d0580c63b7db",
+      "source": "05_Methods/proposals/Q018/policy.py"
+    },
+    "experiments/feedback_modalities_20261203/code/general_pickup/D/round2/cand1/policy.py": {
+      "sha256": "45dc6aedda05c2f72eea33fa203601fef0b0ad752027cc86c764357e35d1d65d",
+      "source": "05_Methods/proposals/Q019/policy.py"
+    },
+    "experiments/feedback_modalities_20261203/code/general_pickup/D/round2/cand2/policy.py": {
+      "sha256": "5ff49ba592631f1a179d0ba43cf7b47ff5ac0ff68ee12623142b9eae0ce2b6dd",
+      "source": "05_Methods/proposals/Q020/policy.py"
+    },
+    "experiments/feedback_modalities_20261203/code/stack_bowls/D/round1/cand1/policy.py": {
+      "sha256": "9647018d16d45a1cc028c4a0554c2a5cf910b6ad1d94744bcc9411b4caa4d206",
+      "source": "05_Methods/proposals/Q021/policy.py"
+    },
+    "experiments/feedback_modalities_20261203/code/stack_bowls/D/round1/cand2/policy.py": {
+      "sha256": "2c3684fb28587953afbbd8e14f35dba461fe72c6404fd3ccf7bfb0af25cdfbed",
+      "source": "05_Methods/proposals/Q022/policy.py"
+    },
+    "experiments/feedback_modalities_20261203/code/stack_bowls/D/round2/cand1/policy.py": {
+      "sha256": "8200ead885742f7bfac9152057b2a82d27e88481d26d1f0f1d7e7b46e55ebbb7",
+      "source": "05_Methods/proposals/Q023/policy.py"
+    },
+    "experiments/feedback_modalities_20261203/code/stack_bowls/D/round2/cand2/policy.py": {
+      "sha256": "25f80bfa44e599d67c6dc850c6daf7e1cea696bee8083f88d11da119115e3f51",
+      "source": "05_Methods/proposals/Q024/policy.py"
+    },
+    "experiments/feedback_modalities_20261203/proposals.csv": {
+      "sha256": "90402d1c849ca3349040ce7a1d59757507ce023d1111e95ea4c69e65169ecda0",
+      "source": "02_Data/代码提案与准入.csv"
+    },
+    "experiments/feedback_modalities_20261203/code/parents/general_pickup/policy.py": {
+      "sha256": "a4f2e27a4378d79331fb46968c5f1574f81dfc772686fe87ca0c7b0ee48d4ef6",
+      "source": "05_Methods/policies/a4f2e27a4378d79331/policy.py"
+    },
+    "experiments/feedback_modalities_20261203/episodes.csv": {
+      "sha256": "b688c8fc847e6d0601cde8b478256eac9ff754384f7d421c0d93822954721701",
+      "source": "02_Data/原生结果逐回合索引.csv"
+    },
+    "experiments/feedback_modalities_20261203/loaded-code.csv": {
+      "sha256": "61723bd299c0594d1bfc6cee26bc89bea653cc9aed0f6a74ee1739cca7785897",
+      "source": "loaded-identity and matching policy snapshots"
+    },
+    "experiments/feedback_modalities_20261203/native-receipts.jsonl": {
+      "sha256": "7e1f922e67faa4bf4f5786e255b2341513989895f5e3c4c73235fce491db5ff7",
+      "source": "unique native receipts referenced by episodes and paired layouts"
+    },
+    "experiments/feedback_modalities_20261203/code/feedback_fields.py": {
+      "source": "threepart_factorial_20261202/implementation/generation_guard.py",
+      "sha256": "38d41ca966a3ce6ac9a503ab49e1b175c5b280f6c7195e5078cb973131e60848"
+    }
+  }
+}

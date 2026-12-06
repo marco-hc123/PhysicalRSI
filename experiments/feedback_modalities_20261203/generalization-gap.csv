@@ -1,0 +1,17 @@
+﻿task,condition,cohort,dev_n,dev_mean,test_planned_n,test_valid_n,test_mean,test_minus_dev
+classify_objects,P0,heldout,5,3.0,15,15,3.0,0.0
+classify_objects,A,heldout,5,22.0,15,15,34.0,12.0
+classify_objects,B,heldout,5,27.0,15,14,12.5,-14.5
+classify_objects,C,heldout,5,56.0,15,15,52.0,-4.0
+stack_bowls,P0,heldout,5,3.0,15,15,2.0,-1.0
+stack_bowls,A,heldout,5,23.0,15,15,22.0,-1.0
+stack_bowls,B,heldout,5,100.0,15,15,51.666666666666664,-48.333333333333336
+stack_bowls,C,heldout,5,100.0,15,15,66.0,-34.0
+general_pickup,P0,heldout,5,40.0,15,15,20.0,-20.0
+general_pickup,P0,unseen,5,40.0,14,14,21.428571428571427,-18.571428571428573
+general_pickup,A,heldout,5,80.0,15,15,40.0,-40.0
+general_pickup,A,unseen,5,80.0,14,14,50.0,-30.0
+general_pickup,B,heldout,5,80.0,15,15,33.333333333333336,-46.666666666666664
+general_pickup,B,unseen,5,80.0,14,14,35.714285714285715,-44.285714285714285
+general_pickup,C,heldout,5,80.0,15,15,73.33333333333333,-6.666666666666671
+general_pickup,C,unseen,5,80.0,14,14,64.28571428571429,-15.714285714285708
