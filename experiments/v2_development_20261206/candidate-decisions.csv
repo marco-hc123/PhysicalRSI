@@ -1,0 +1,67 @@
+task,arm,round,proposal,admitted,selection_key,retained
+classify_objects,V2_Peak,1,59_physicalrsi_v2_20261204/candidates/classify_objects/V2_Peak/round1/cand1,False,null,0
+classify_objects,V2_Peak,1,59_physicalrsi_v2_20261204/candidates/classify_objects/V2_Peak/round1/cand2,True,"[47.0, 2, -5, -1117]",0
+classify_objects,V2_Peak,2,59_physicalrsi_v2_20261204/candidates/classify_objects/V2_Peak/round2/cand1,False,null,0
+classify_objects,V2_Peak,2,59_physicalrsi_v2_20261204/candidates/classify_objects/V2_Peak/round2/cand2,False,null,0
+classify_objects,V2_Scratch,1,59_physicalrsi_v2_20261204/candidates/classify_objects/V2_Scratch/round1/cand1,True,"[18.0, 0, -9, 0]",1
+classify_objects,V2_Scratch,1,59_physicalrsi_v2_20261204/candidates/classify_objects/V2_Scratch/round1/cand2,True,"[17.0, 0, -5, 0]",0
+classify_objects,V2_Scratch,2,59_physicalrsi_v2_20261204/candidates/classify_objects/V2_Scratch/round2/cand1,True,null,0
+classify_objects,V2_Scratch,2,59_physicalrsi_v2_20261204/candidates/classify_objects/V2_Scratch/round2/cand2,True,"[49.0, 3, -36, -1725]",1
+classify_objects,V2_Scratch,3,59_physicalrsi_v2_20261204/candidates/classify_objects/V2_Scratch/round3/cand1,True,"[50.0, 4, -4, -2776]",0
+classify_objects,V2_Scratch,3,59_physicalrsi_v2_20261204/candidates/classify_objects/V2_Scratch/round3/cand2,True,"[64.5, 6, -10, -4617]",1
+classify_objects,V2_Scratch,4,59_physicalrsi_v2_20261204/candidates/classify_objects/V2_Scratch/round4/cand1,False,null,0
+classify_objects,V2_Scratch,4,59_physicalrsi_v2_20261204/candidates/classify_objects/V2_Scratch/round4/cand2,True,"[60.0, 5, 0, -3198]",0
+general_pickup,V2_Peak,1,59_physicalrsi_v2_20261204/candidates/general_pickup/V2_Peak/round1/cand1,True,"[80.0, 8, 0, -385]",1
+general_pickup,V2_Peak,1,59_physicalrsi_v2_20261204/candidates/general_pickup/V2_Peak/round1/cand2,True,"[80.0, 8, -2, -437]",0
+general_pickup,V2_Peak,2,59_physicalrsi_v2_20261204/candidates/general_pickup/V2_Peak/round2/cand1,True,"[90.0, 9, -2, -435]",1
+general_pickup,V2_Peak,2,59_physicalrsi_v2_20261204/candidates/general_pickup/V2_Peak/round2/cand2,True,"[90.0, 9, -2, -435]",0
+general_pickup,V2_Scratch,1,59_physicalrsi_v2_20261204/candidates/general_pickup/V2_Scratch/round1/cand1,True,"[80.0, 8, -2, -405]",1
+general_pickup,V2_Scratch,1,59_physicalrsi_v2_20261204/candidates/general_pickup/V2_Scratch/round1/cand2,True,"[70.0, 7, -7, -310]",0
+general_pickup,V2_Scratch,2,59_physicalrsi_v2_20261204/candidates/general_pickup/V2_Scratch/round2/cand1,True,"[90.0, 9, 0, -464]",1
+general_pickup,V2_Scratch,2,59_physicalrsi_v2_20261204/candidates/general_pickup/V2_Scratch/round2/cand2,True,"[90.0, 9, -3, -450]",0
+general_pickup,V2_Scratch,3,59_physicalrsi_v2_20261204/candidates/general_pickup/V2_Scratch/round3/cand1,True,"[90.0, 9, -2, -464]",0
+general_pickup,V2_Scratch,3,59_physicalrsi_v2_20261204/candidates/general_pickup/V2_Scratch/round3/cand2,True,"[80.0, 8, -4, -413]",0
+general_pickup,V2_Scratch,4,59_physicalrsi_v2_20261204/candidates/general_pickup/V2_Scratch/round4/cand1,True,"[90.0, 9, -3, -465]",0
+general_pickup,V2_Scratch,4,59_physicalrsi_v2_20261204/candidates/general_pickup/V2_Scratch/round4/cand2,True,"[100.0, 10, 0, -521]",1
+stack_bowls,V2_Peak,1,59_physicalrsi_v2_20261204/candidates/stack_bowls/V2_Peak/round1/cand1,True,"[91.5, 9, -1, -1884]",1
+stack_bowls,V2_Peak,1,59_physicalrsi_v2_20261204/candidates/stack_bowls/V2_Peak/round1/cand2,True,"[73.0, 7, 0, -1498]",0
+stack_bowls,V2_Peak,2,59_physicalrsi_v2_20261204/candidates/stack_bowls/V2_Peak/round2/cand1,True,"[100.0, 10, 0, -2462]",1
+stack_bowls,V2_Peak,2,59_physicalrsi_v2_20261204/candidates/stack_bowls/V2_Peak/round2/cand2,True,"[83.0, 8, 0, -1898]",0
+stack_bowls,V2_Scratch,1,59_physicalrsi_v2_20261204/candidates/stack_bowls/V2_Scratch/round1/cand1,True,"[100.0, 10, -1, -3017]",0
+stack_bowls,V2_Scratch,1,59_physicalrsi_v2_20261204/candidates/stack_bowls/V2_Scratch/round1/cand2,True,"[100.0, 10, 0, -3401]",1
+stack_bowls,V2_Scratch,2,59_physicalrsi_v2_20261204/candidates/stack_bowls/V2_Scratch/round2/cand1,True,"[100.0, 10, 0, -3400]",1
+stack_bowls,V2_Scratch,2,59_physicalrsi_v2_20261204/candidates/stack_bowls/V2_Scratch/round2/cand2,True,"[100.0, 10, 0, -3404]",0
+stack_bowls,V2_Scratch,3,59_physicalrsi_v2_20261204/candidates/stack_bowls/V2_Scratch/round3/cand1,True,"[100.0, 10, 0, -3400]",0
+stack_bowls,V2_Scratch,3,59_physicalrsi_v2_20261204/candidates/stack_bowls/V2_Scratch/round3/cand2,True,"[100.0, 10, 0, -3400]",0
+stack_bowls,V2_Scratch,4,59_physicalrsi_v2_20261204/candidates/stack_bowls/V2_Scratch/round4/cand1,True,"[100.0, 10, 0, -3401]",0
+stack_bowls,V2_Scratch,4,59_physicalrsi_v2_20261204/candidates/stack_bowls/V2_Scratch/round4/cand2,True,"[100.0, 10, 0, -3403]",0
+classify_objects,Bo8,1,60_baselines_and_skill_transfer_20261204/candidates/classify_objects/Bo8/round1/cand1,False,null,0
+classify_objects,Bo8,1,60_baselines_and_skill_transfer_20261204/candidates/classify_objects/Bo8/round1/cand2,True,"[4.5, 0, -3, 0]",1
+classify_objects,Bo8,1,60_baselines_and_skill_transfer_20261204/candidates/classify_objects/Bo8/round1/cand3,False,null,0
+classify_objects,Bo8,1,60_baselines_and_skill_transfer_20261204/candidates/classify_objects/Bo8/round1/cand4,True,"[3.0, 0, -6, 0]",0
+classify_objects,Bo8,1,60_baselines_and_skill_transfer_20261204/candidates/classify_objects/Bo8/round1/cand5,False,null,0
+classify_objects,Bo8,1,60_baselines_and_skill_transfer_20261204/candidates/classify_objects/Bo8/round1/cand6,True,"[4.5, 0, -8, 0]",0
+classify_objects,Bo8,1,60_baselines_and_skill_transfer_20261204/candidates/classify_objects/Bo8/round1/cand7,False,null,0
+classify_objects,Bo8,1,60_baselines_and_skill_transfer_20261204/candidates/classify_objects/Bo8/round1/cand8,False,null,0
+classify_objects,V2_Transfer,1,60_baselines_and_skill_transfer_20261204/candidates/classify_objects/V2_Transfer/round1/cand1,True,"[24.5, 0, -3, 0]",0
+classify_objects,V2_Transfer,1,60_baselines_and_skill_transfer_20261204/candidates/classify_objects/V2_Transfer/round1/cand2,True,"[35.0, 0, -2, 0]",1
+classify_objects,V2_Transfer,2,60_baselines_and_skill_transfer_20261204/candidates/classify_objects/V2_Transfer/round2/cand1,True,"[50.5, 3, -8, -2048]",1
+classify_objects,V2_Transfer,2,60_baselines_and_skill_transfer_20261204/candidates/classify_objects/V2_Transfer/round2/cand2,True,"[43.0, 2, -5, -1861]",0
+classify_objects,V2_Transfer,3,60_baselines_and_skill_transfer_20261204/candidates/classify_objects/V2_Transfer/round3/cand1,True,null,0
+classify_objects,V2_Transfer,3,60_baselines_and_skill_transfer_20261204/candidates/classify_objects/V2_Transfer/round3/cand2,True,"[49.0, 3, -15, -1864]",0
+general_pickup,Bo8,1,60_baselines_and_skill_transfer_20261204/candidates/general_pickup/Bo8/round1/cand1,True,"[80.0, 8, -3, -383]",0
+general_pickup,Bo8,1,60_baselines_and_skill_transfer_20261204/candidates/general_pickup/Bo8/round1/cand2,True,"[60.0, 6, -3, -286]",0
+general_pickup,Bo8,1,60_baselines_and_skill_transfer_20261204/candidates/general_pickup/Bo8/round1/cand3,True,"[80.0, 8, -2, -454]",1
+general_pickup,Bo8,1,60_baselines_and_skill_transfer_20261204/candidates/general_pickup/Bo8/round1/cand4,True,"[70.0, 7, 0, -303]",0
+general_pickup,Bo8,1,60_baselines_and_skill_transfer_20261204/candidates/general_pickup/Bo8/round1/cand5,True,"[50.0, 5, -2, -190]",0
+general_pickup,Bo8,1,60_baselines_and_skill_transfer_20261204/candidates/general_pickup/Bo8/round1/cand6,True,"[80.0, 8, -3, -413]",0
+general_pickup,Bo8,1,60_baselines_and_skill_transfer_20261204/candidates/general_pickup/Bo8/round1/cand7,True,"[60.0, 6, -2, -259]",0
+general_pickup,Bo8,1,60_baselines_and_skill_transfer_20261204/candidates/general_pickup/Bo8/round1/cand8,True,"[60.0, 6, -2, -225]",0
+stack_bowls,Bo8,1,60_baselines_and_skill_transfer_20261204/candidates/stack_bowls/Bo8/round1/cand1,True,"[0.0, 0, 0, 0]",0
+stack_bowls,Bo8,1,60_baselines_and_skill_transfer_20261204/candidates/stack_bowls/Bo8/round1/cand2,True,"[6.0, 0, -3, 0]",0
+stack_bowls,Bo8,1,60_baselines_and_skill_transfer_20261204/candidates/stack_bowls/Bo8/round1/cand3,True,"[4.5, 0, -3, 0]",0
+stack_bowls,Bo8,1,60_baselines_and_skill_transfer_20261204/candidates/stack_bowls/Bo8/round1/cand4,True,"[6.0, 0, -1, 0]",0
+stack_bowls,Bo8,1,60_baselines_and_skill_transfer_20261204/candidates/stack_bowls/Bo8/round1/cand5,True,"[16.0, 1, 0, -197]",1
+stack_bowls,Bo8,1,60_baselines_and_skill_transfer_20261204/candidates/stack_bowls/Bo8/round1/cand6,True,"[10.0, 1, -2, -164]",0
+stack_bowls,Bo8,1,60_baselines_and_skill_transfer_20261204/candidates/stack_bowls/Bo8/round1/cand7,True,"[9.0, 0, -4, 0]",0
+stack_bowls,Bo8,1,60_baselines_and_skill_transfer_20261204/candidates/stack_bowls/Bo8/round1/cand8,False,null,0

@@ -1,0 +1,246 @@
+{
+  "package_sha256": "3c59d52bea797c25e147d174dcdce90c766738d49961d2597f5fdc455e1a9527",
+  "completed_selections": 24,
+  "members": {
+    "experiments/v2_development_20261206/code/candidates/classify_objects/V2_Scratch/round1/cand2/policy.py": {
+      "source": "05_Methods/proposals/Q030/policy.py",
+      "sha256": "72b0e76ef7b3a472f71584d789b6b72bfc2f833829d107afdc23f226c544bec4"
+    },
+    "experiments/v2_development_20261206/code/candidates/classify_objects/V2_Scratch/round4/cand2/policy.py": {
+      "source": "05_Methods/proposals/Q036/policy.py",
+      "sha256": "9aae6e375f26d297b00dfc995730e3443539b7e76292a2af7fe4e997ec14b5c3"
+    },
+    "experiments/v2_development_20261206/code/candidates/classify_objects/V2_Scratch/round3/cand1/policy.py": {
+      "source": "05_Methods/proposals/Q033/policy.py",
+      "sha256": "cc309b9e527bcf27912d5aad566b62b4bca9771f8b3d2c89ceb32c706ad2f92c"
+    },
+    "experiments/v2_development_20261206/code/candidates/classify_objects/V2_Scratch/round3/cand2/policy.py": {
+      "source": "05_Methods/proposals/Q034/policy.py",
+      "sha256": "111e39b01e3008a34eb76e6730d39c69c08fff3bb4fa0c8b4a644368c0b3f127"
+    },
+    "experiments/v2_development_20261206/code/candidates/classify_objects/V2_Scratch/round2/cand1/policy.py": {
+      "source": "05_Methods/proposals/Q031/policy.py",
+      "sha256": "2b3a91863b6bac9a0b198e88f9dfee9d931e9443554724d9d61ee93c26d0ba2f"
+    },
+    "experiments/v2_development_20261206/code/candidates/classify_objects/V2_Peak/round1/cand2/policy.py": {
+      "source": "05_Methods/proposals/Q026/policy.py",
+      "sha256": "4374b1fd85fb1ef4c6303d71ae1882c5729f110f6ac5e1f073ee0bc21b4905bc"
+    },
+    "experiments/v2_development_20261206/code/candidates/classify_objects/V2_Scratch/round1/cand1/policy.py": {
+      "source": "05_Methods/proposals/Q029/policy.py",
+      "sha256": "c5105870f8c5114517047cb6492ec5a8c2a8a82c8feb567f22b76514f05712f7"
+    },
+    "experiments/v2_development_20261206/code/candidates/classify_objects/V2_Scratch/round2/cand2/policy.py": {
+      "source": "05_Methods/proposals/Q032/policy.py",
+      "sha256": "06d77e90bd4e3d1cc1cdc3af08bc0c61f6f0f08eb1b7f54cab41868b5719d17f"
+    },
+    "experiments/v2_development_20261206/code/candidates/general_pickup/V2_Peak/round2/cand1/policy.py": {
+      "source": "05_Methods/proposals/Q039/policy.py",
+      "sha256": "339a0bb2bc32b7900fc6cd04038442f5a039da13190d031458a6cb93f5bc9b5e"
+    },
+    "experiments/v2_development_20261206/code/candidates/general_pickup/V2_Scratch/round1/cand2/policy.py": {
+      "source": "05_Methods/proposals/Q042/policy.py",
+      "sha256": "d4fdfd811a3cb3ad05622d0c7ca007be1955a707d4ebf0977b6fa565cfc6a8ed"
+    },
+    "experiments/v2_development_20261206/code/candidates/general_pickup/V2_Peak/round1/cand1/policy.py": {
+      "source": "05_Methods/proposals/Q037/policy.py",
+      "sha256": "a9f8e7657247c5b7608af3b1e1672fd4f75d2d60c6f0a8fe2b3b95020d77a20a"
+    },
+    "experiments/v2_development_20261206/code/candidates/general_pickup/V2_Scratch/round3/cand1/policy.py": {
+      "source": "05_Methods/proposals/Q045/policy.py",
+      "sha256": "9e814c9b48850f463ff4d12c98358edf3b2d9ed56eeec25e0f7c038ac95a6970"
+    },
+    "experiments/v2_development_20261206/code/candidates/general_pickup/V2_Scratch/round4/cand1/policy.py": {
+      "source": "05_Methods/proposals/Q047/policy.py",
+      "sha256": "7de68cc33aba5dcb88536784e6b78fbd7ae45c3665bdd3590c16f6489999f7c2"
+    },
+    "experiments/v2_development_20261206/code/candidates/general_pickup/V2_Scratch/round2/cand1/policy.py": {
+      "source": "05_Methods/proposals/Q043/policy.py",
+      "sha256": "9a6d409f9b693a0b279008f18c1add47b733842a104a2fefa42cb78631b14e5b"
+    },
+    "experiments/v2_development_20261206/code/candidates/general_pickup/V2_Peak/round2/cand2/policy.py": {
+      "source": "05_Methods/proposals/Q040/policy.py",
+      "sha256": "ac11f1751e2f1f73857091bc60e4039e3d8e9d935c1b1681053e00c351c6bf13"
+    },
+    "experiments/v2_development_20261206/code/candidates/general_pickup/V2_Scratch/round1/cand1/policy.py": {
+      "source": "05_Methods/proposals/Q041/policy.py",
+      "sha256": "36f55fb7b184eff5a43235a469f718d6cadd92abc1552da911d1d16f98d66d3d"
+    },
+    "experiments/v2_development_20261206/code/candidates/general_pickup/V2_Scratch/round2/cand2/policy.py": {
+      "source": "05_Methods/proposals/Q044/policy.py",
+      "sha256": "461e9c6ae1e6269068abc536b0dd09ef8d9f7e70cf1415a1c0e3633d950d31ed"
+    },
+    "experiments/v2_development_20261206/code/candidates/general_pickup/V2_Scratch/round4/cand2/policy.py": {
+      "source": "05_Methods/proposals/Q048/policy.py",
+      "sha256": "9a96596458fd8aa567b20d507806216035fada4d9b660b44a1b82244654dc761"
+    },
+    "experiments/v2_development_20261206/code/candidates/general_pickup/V2_Peak/round1/cand2/policy.py": {
+      "source": "05_Methods/proposals/Q038/policy.py",
+      "sha256": "ce4dde31801b69fa69d6cc74fcd496065877ef5e1032e35d7c453ba76ddeadae"
+    },
+    "experiments/v2_development_20261206/code/candidates/general_pickup/V2_Scratch/round3/cand2/policy.py": {
+      "source": "05_Methods/proposals/Q046/policy.py",
+      "sha256": "caf52718ca00276b12f88a6debe33a5f1cf4fb40b9ec2c98aca33f2a4d15eca1"
+    },
+    "experiments/v2_development_20261206/code/candidates/stack_bowls/V2_Scratch/round4/cand2/policy.py": {
+      "source": "05_Methods/proposals/Q060/policy.py",
+      "sha256": "3ff3fd72592612796031700d9a16003b9a461c06c89938dfa94674de6a8245e0"
+    },
+    "experiments/v2_development_20261206/code/candidates/stack_bowls/V2_Scratch/round4/cand1/policy.py": {
+      "source": "05_Methods/proposals/Q059/policy.py",
+      "sha256": "d3851c1a517335dede3b6a5dbefedb5035b89011bc296403498eca30f7b6b3dd"
+    },
+    "experiments/v2_development_20261206/code/candidates/stack_bowls/V2_Scratch/round2/cand2/policy.py": {
+      "source": "05_Methods/proposals/Q056/policy.py",
+      "sha256": "d8161026da7a9cfcb202e0834380ed9c30a482a697d92e5b87e6455e89acb2ca"
+    },
+    "experiments/v2_development_20261206/code/candidates/stack_bowls/V2_Scratch/round1/cand1/policy.py": {
+      "source": "05_Methods/proposals/Q053/policy.py",
+      "sha256": "3c7b5471e6131fba7f8600e91c0ffcd0e3db4577f3ff6015981450c92bca343a"
+    },
+    "experiments/v2_development_20261206/code/candidates/stack_bowls/V2_Scratch/round1/cand2/policy.py": {
+      "source": "05_Methods/proposals/Q054/policy.py",
+      "sha256": "aa919aa659bbeee9b81d1142b443a2a5d2c8ab257f9030dc8ddf4d8aca90732f"
+    },
+    "experiments/v2_development_20261206/code/candidates/stack_bowls/V2_Peak/round1/cand2/policy.py": {
+      "source": "05_Methods/proposals/Q050/policy.py",
+      "sha256": "65986ef61bf1fc8fef0932e2ac0211ab17936e279920be357ec026764c5e5955"
+    },
+    "experiments/v2_development_20261206/code/candidates/stack_bowls/V2_Peak/round1/cand1/policy.py": {
+      "source": "05_Methods/proposals/Q049/policy.py",
+      "sha256": "4f45d02d1e77168f1c19e3754ef5deea8e8cb87bcbd8a395729118882553ef3c"
+    },
+    "experiments/v2_development_20261206/code/candidates/stack_bowls/V2_Peak/round2/cand2/policy.py": {
+      "source": "05_Methods/proposals/Q052/policy.py",
+      "sha256": "131c2050eea24fb9622131ebcf69fa481202894a4fe382c3d9be1f143f8a7e97"
+    },
+    "experiments/v2_development_20261206/code/candidates/stack_bowls/V2_Peak/round2/cand1/policy.py": {
+      "source": "05_Methods/proposals/Q051/policy.py",
+      "sha256": "c1d68d2ba7712937ac2d7afdfdb303cd3b3b175639607d9f486dafd558a7dd98"
+    },
+    "experiments/v2_development_20261206/code/candidates/stack_bowls/V2_Scratch/round2/cand1/policy.py": {
+      "source": "05_Methods/proposals/Q058/policy.py",
+      "sha256": "d5cd78ad69f59dcf3657eec52b92e10805cf5ba190fc3de90ae6c6aeec5c221c"
+    },
+    "experiments/v2_development_20261206/code/candidates/classify_objects/V2_Transfer/round3/cand1/policy.py": {
+      "source": "05_Methods/proposals/Q073/policy.py",
+      "sha256": "50b2265c112108a3c996e1ec6697197b812283e0c3abbf484920b1d740a9737b"
+    },
+    "experiments/v2_development_20261206/code/candidates/classify_objects/V2_Transfer/round1/cand2/policy.py": {
+      "source": "05_Methods/proposals/Q070/policy.py",
+      "sha256": "0eeb9883c01598264c1743a3246f2dc8862cb02370483f52480905b088f4a86a"
+    },
+    "experiments/v2_development_20261206/code/candidates/classify_objects/Bo8/round1/cand2/policy.py": {
+      "source": "05_Methods/proposals/Q062/policy.py",
+      "sha256": "e08a6fc9d903a0a916643680ac6d30870c5b3ca62814e873ad719398d914cc28"
+    },
+    "experiments/v2_development_20261206/code/skill_transfer/P0_with_skills/policy.py": {
+      "source": "05_Methods/policies/6c996e6bfdf33719ef/policy.py",
+      "sha256": "6c996e6bfdf33719eff4472c4824886d67d3d619b1d22284f3b5518c91c5821f"
+    },
+    "experiments/v2_development_20261206/code/candidates/classify_objects/V2_Transfer/round1/cand1/policy.py": {
+      "source": "05_Methods/proposals/Q069/policy.py",
+      "sha256": "c3936ff12b0dc8d1a6ac3854736d8ae74b1dc017d5aa8108c78c648d607d4cde"
+    },
+    "experiments/v2_development_20261206/code/candidates/classify_objects/Bo8/round1/cand6/policy.py": {
+      "source": "05_Methods/proposals/Q066/policy.py",
+      "sha256": "8cfe0d064bc2328b2bd1883e83bdf2100e40381a3ac6653a12e679737d201841"
+    },
+    "experiments/v2_development_20261206/code/candidates/classify_objects/V2_Transfer/round2/cand2/policy.py": {
+      "source": "05_Methods/proposals/Q072/policy.py",
+      "sha256": "5c6feff43fe6808752496c7d890964a9611d40e74886564cb6f3e3861ae86f3c"
+    },
+    "experiments/v2_development_20261206/code/candidates/classify_objects/V2_Transfer/round3/cand2/policy.py": {
+      "source": "05_Methods/proposals/Q074/policy.py",
+      "sha256": "07215dc298ad04c82df1039e139d0704b42919fdf7d6c1afac6cb21b3622f67c"
+    },
+    "experiments/v2_development_20261206/code/candidates/classify_objects/Bo8/round1/cand4/policy.py": {
+      "source": "05_Methods/proposals/Q064/policy.py",
+      "sha256": "3e4913a7ab623ed0a0f1794433b6943ac510271a21b05e42e901cacee71ea8c1"
+    },
+    "experiments/v2_development_20261206/code/candidates/classify_objects/V2_Transfer/round2/cand1/policy.py": {
+      "source": "05_Methods/proposals/Q071/policy.py",
+      "sha256": "66b8babd17b4bf1e508250da246a7356532c25d645dfa599fac680f1324d26b0"
+    },
+    "experiments/v2_development_20261206/code/candidates/general_pickup/Bo8/round1/cand4/policy.py": {
+      "source": "05_Methods/proposals/Q079/policy.py",
+      "sha256": "23cb18c3c6effcbc856a339f6f25b1707165e6bece247e472c6438b0c92b92b0"
+    },
+    "experiments/v2_development_20261206/code/candidates/general_pickup/Bo8/round1/cand1/policy.py": {
+      "source": "05_Methods/proposals/Q076/policy.py",
+      "sha256": "0219c9966c783a2705519cc0859ef9adc87ba72f2c44863712c905c4a5ff01a2"
+    },
+    "experiments/v2_development_20261206/code/candidates/general_pickup/Bo8/round1/cand5/policy.py": {
+      "source": "05_Methods/proposals/Q080/policy.py",
+      "sha256": "185e5ea4ad52e9109bba969708f00c721069fa0c5da894eca08924e322ac3f98"
+    },
+    "experiments/v2_development_20261206/code/candidates/general_pickup/Bo8/round1/cand6/policy.py": {
+      "source": "05_Methods/proposals/Q081/policy.py",
+      "sha256": "55fc776326baffee3a5b96085529a44ce6f22fc30d2a9f278d9a2877c404cd35"
+    },
+    "experiments/v2_development_20261206/code/candidates/general_pickup/Bo8/round1/cand2/policy.py": {
+      "source": "05_Methods/proposals/Q077/policy.py",
+      "sha256": "2587b7ae7afbbf281b6664eb70c003b4a031d7713b9bf75eeac1c5f7af30c52d"
+    },
+    "experiments/v2_development_20261206/code/candidates/general_pickup/Bo8/round1/cand3/policy.py": {
+      "source": "05_Methods/proposals/Q078/policy.py",
+      "sha256": "275e39f165c8cc0c86d1d051fa26cdf22410a9e874435cb9ca6bbe542e36c640"
+    },
+    "experiments/v2_development_20261206/code/candidates/general_pickup/Bo8/round1/cand8/policy.py": {
+      "source": "05_Methods/proposals/Q083/policy.py",
+      "sha256": "3e84b0663b1c140f4209a20ab41fa8dda892aa44d393c60c12f5edd835d5e52e"
+    },
+    "experiments/v2_development_20261206/code/candidates/general_pickup/Bo8/round1/cand7/policy.py": {
+      "source": "05_Methods/proposals/Q082/policy.py",
+      "sha256": "46acb6fcc21ec06382210ea7be8feb7de78803efb7b7c349f33c15ffcaf5788a"
+    },
+    "experiments/v2_development_20261206/code/candidates/stack_bowls/Bo8/round1/cand5/policy.py": {
+      "source": "05_Methods/proposals/Q088/policy.py",
+      "sha256": "dbced31e8bf80451939bb20c9cc2e2d50046fc86a60c1f4954871b4ea40893e4"
+    },
+    "experiments/v2_development_20261206/code/candidates/stack_bowls/Bo8/round1/cand6/policy.py": {
+      "source": "05_Methods/proposals/Q089/policy.py",
+      "sha256": "d86971a626032e27f283d5935ff1916e9286f02c54cb30eb506f7b181bcad558"
+    },
+    "experiments/v2_development_20261206/code/candidates/stack_bowls/Bo8/round1/cand7/policy.py": {
+      "source": "05_Methods/proposals/Q090/policy.py",
+      "sha256": "e6431d12136f9302fcec1bc430fe6eafd7e3d671aa03c2c7322cdefd3d2ea9e3"
+    },
+    "experiments/v2_development_20261206/code/candidates/stack_bowls/Bo8/round1/cand2/policy.py": {
+      "source": "05_Methods/proposals/Q085/policy.py",
+      "sha256": "e4337a662908baa110991a33357d52ab878affe773895ab8970db04e19c276c3"
+    },
+    "experiments/v2_development_20261206/code/candidates/stack_bowls/Bo8/round1/cand4/policy.py": {
+      "source": "05_Methods/proposals/Q087/policy.py",
+      "sha256": "f6aa751a17faa6de9925483481bdd849127e4d5244487375d95e263eca1ef780"
+    },
+    "experiments/v2_development_20261206/code/candidates/stack_bowls/Bo8/round1/cand1/policy.py": {
+      "source": "05_Methods/proposals/Q084/policy.py",
+      "sha256": "2302e1547282fb4cc0b53e2fae38064ee329627d14b8ab24cf0d8b5ac02ac316"
+    },
+    "experiments/v2_development_20261206/code/candidates/stack_bowls/Bo8/round1/cand3/policy.py": {
+      "source": "05_Methods/proposals/Q086/policy.py",
+      "sha256": "55a03f45d02bbe49b796cbb30fcabb1e7234ee849cc01a99ed0ff19947593311"
+    },
+    "experiments/v2_development_20261206/episodes.csv": {
+      "source": "02_Data/原生结果逐回合索引.csv",
+      "sha256": "094415d4075d1d186d4aef25de30d6eca9c59131f43e7b25d29380f13ce38982"
+    },
+    "experiments/v2_development_20261206/native-receipts.jsonl": {
+      "source": "native terminal records for episodes.csv, deduplicated by content",
+      "sha256": "7e1f922e67faa4bf4f5786e255b2341513989895f5e3c4c73235fce491db5ff7"
+    },
+    "experiments/v2_development_20261206/rounds.csv": {
+      "source": "02_Data/V2开发轮次.csv and completed round selections",
+      "sha256": "c77c9d6dce3ab39979313afa084cacfdeb40db1348125f01ca0f968dc6d9a694"
+    },
+    "experiments/v2_development_20261206/candidate-decisions.csv": {
+      "source": "05_Methods/selections/{59,60}, closed development rounds only",
+      "sha256": "48f866bd070eac1ef7ab724c576d4c4b80799252b77c3993eb583c213a864bbe"
+    },
+    "experiments/v2_development_20261206/code/shared_physical_skills.py": {
+      "source": "05_Methods/freeze/60/skill_transfer/shared_physical_skills.py",
+      "sha256": "a8d7e28e7147594aa870df80b488b1cdfc5030be3ba9e19febc4baa9e276683b"
+    }
+  }
+}
