@@ -1,6 +1,6 @@
 # PhysicalRSI 阶段汇报原稿
 
-五份 PowerPoint 依次记录了从任务复现、失败诊断，到新布局上代码自改进验证的过程。点击文件后可在 GitHub 文件页下载原稿，查看图表和内嵌媒体。页码从封面算起。
+六份 PowerPoint 依次记录了任务复现、失败诊断、反馈对照和多轮代码改进。点击文件后可在 GitHub 文件页下载原稿，查看图表和内嵌媒体。页码从封面算起。
 
 | 汇报原稿 | 代码与方法 | 结果与图表 |
 |---|---|---|
@@ -9,5 +9,6 @@
 | [11 月 15 日 · 规划反馈](PhysicalRSI_report_20261115.pptx)（4 页） | 第 2 页看[五任务候选](../../experiments/planning_feedback_20261115/slide-evidence/five-tasks/)，第 3 页看[两轮分类代码](../../experiments/planning_feedback_20261115/slide-evidence/two-rounds/)，第 4 页看[主动规划查询实验的分类候选](../../experiments/planning_feedback_20261115/classification/)。 | [候选选择与逐页证据](../../experiments/planning_feedback_20261115/slide-evidence/README.md) · [分组结果](../../experiments/planning_feedback_20261115/summary.csv) · [20 布局独立验收](../../experiments/planning_feedback_20261115/holdout.csv) |
 | [11 月 22 日 · 抓取改进与分类迁移](PhysicalRSI_report_20261122.pptx)（5 页） | 第 2–3 页：[首次迁移](../../experiments/pickup_transfer_20261119/)、[闭爪纠正](../../experiments/task_transfer_20261122/m1/code/)；第 4–5 页：[抓取几何与运动学](../../experiments/task_transfer_20261122/pickup/code/)、[分类闭环](../../experiments/task_transfer_20261122/classify/closed_loop/code/)。 | [十种配置筛选](../../experiments/task_transfer_20261122/pickup/screening.csv) · [抓取正式布局](../../experiments/task_transfer_20261122/pickup/formal-paired.csv) · [分类配对结果](../../experiments/task_transfer_20261122/classify/closed_loop/formal-paired.csv) |
 | [11 月 29 日 · 泛化与反馈代码改进](PhysicalRSI_report_20261129.pptx)（6 页） | 第 2–4 页：[抓取、分类和叠碗的手工策略](../../experiments/feedback_code_20261129/slide-evidence/README.md)；第 5–6 页：[三组反馈输入](../../experiments/feedback_code_20261129/slide-evidence/code/57/generate.py)、[模型实际改出的程序](../../experiments/feedback_code_20261129/code/candidates/)。 | [抓取新布局](../../experiments/feedback_code_20261129/pickup-unseen.csv) · [分类与叠碗的手工对照](../../experiments/feedback_code_20261129/slide-evidence/results/) · [开发选择](../../experiments/feedback_code_20261129/development.csv) · [两任务独立留出](../../experiments/feedback_code_20261129/heldout.csv) |
+| [12 月 6 日 · 反馈对照与多轮自改进](PhysicalRSI_report_20261206.pptx)（5 页） | 第 2–4 页：[抓取泛化、失分诊断与四组反馈对照](../../experiments/feedback_modalities_20261203/README.md)；第 5 页：[10 个开发布局上的多轮改进对照](../../experiments/v2_development_20261206/README.md)。 | [逐布局成绩](../../experiments/feedback_modalities_20261203/layouts.csv) · [各组均分与成功数](../../experiments/feedback_modalities_20261203/scores.csv) |
 
-相邻汇报会引用上一阶段的基线。每个阶段的有效分母、缺失终局和复用关系均在对应实验页说明。[返回项目首页](../../README.md) · [原稿 SHA-256](../../provenance/w48-20261129.json)
+相邻汇报会引用上一阶段的基线。每个阶段的有效分母、缺失终局和复用关系均在对应实验页说明。[返回项目首页](../../README.md) · [截至 11 月 29 日的原稿 SHA-256](../../provenance/w48-20261129.json)
