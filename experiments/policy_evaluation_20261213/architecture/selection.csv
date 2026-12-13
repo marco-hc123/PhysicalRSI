@@ -1,0 +1,13 @@
+arm,task,round,dev_mean,successes,nodes,code
+A,classify_objects,1,64.5,6,179,experiments/v2_development_20261206/code/candidates/classify_objects/V2_Scratch/round3/cand2/policy.py
+A,classify_objects,2,63.0,6,107,experiments/policy_evaluation_20261213/architecture/code/compact/classify_objects/round2/cand1/policy.py
+A,general_pickup,1,90.0,9,64,experiments/policy_evaluation_20261213/architecture/code/compact/general_pickup/round1/cand2/policy.py
+A,general_pickup,2,90.0,9,63,experiments/policy_evaluation_20261213/architecture/code/compact/general_pickup/round2/cand2/policy.py
+B,classify_objects,1,14.0,0,79,experiments/policy_evaluation_20261213/architecture/code/modular/classify_objects/round1/cand2/policy.py
+B,classify_objects,2,14.0,0,79,experiments/policy_evaluation_20261213/architecture/code/modular/classify_objects/round1/cand2/policy.py
+B,classify_objects,3,18.0,0,89,experiments/policy_evaluation_20261213/architecture/code/modular/classify_objects/round3/cand2/policy.py
+B,classify_objects,4,43.5,3,86,experiments/policy_evaluation_20261213/architecture/code/modular/classify_objects/round4/cand2/policy.py
+B,general_pickup,1,50.0,5,37,experiments/policy_evaluation_20261213/architecture/code/modular/general_pickup/round1/cand1/policy.py
+B,general_pickup,2,80.0,8,54,experiments/policy_evaluation_20261213/architecture/code/modular/general_pickup/round2/cand2/policy.py
+B,general_pickup,3,80.0,8,54,experiments/policy_evaluation_20261213/architecture/code/modular/general_pickup/round2/cand2/policy.py
+B,general_pickup,4,90.0,9,58,experiments/policy_evaluation_20261213/architecture/code/modular/general_pickup/round4/cand1/policy.py

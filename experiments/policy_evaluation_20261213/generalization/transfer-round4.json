@@ -1,0 +1,53 @@
+{
+  "task": "classify_objects",
+  "arm": "V2_Transfer",
+  "round": 4,
+  "selection_key": [
+    50.5,
+    3,
+    -8,
+    -2048
+  ],
+  "code": "experiments/v2_development_20261206/code/candidates/classify_objects/V2_Transfer/round2/cand1/policy.py",
+  "candidates": [
+    {
+      "candidate": "cand1",
+      "source_sha256": "44e04f113bdda5f4f4d0c5f7891378508a28fd774fa116e1a2f607677810aa4a",
+      "selection_key": null,
+      "receipts": [
+        "0852a31ea06a56729ca21329ae7909dc8357d7aa8b8134ed01d9ce1868e2f332",
+        null,
+        "8c273ffc559ef02dc3afe12fa5576c3d7134ee39ff3b67f9c98dada9cd2b0358",
+        "8c273ffc559ef02dc3afe12fa5576c3d7134ee39ff3b67f9c98dada9cd2b0358",
+        "8c273ffc559ef02dc3afe12fa5576c3d7134ee39ff3b67f9c98dada9cd2b0358",
+        "0852a31ea06a56729ca21329ae7909dc8357d7aa8b8134ed01d9ce1868e2f332",
+        "99b780f4e1842dfa81b413ccd2e5302e5827cc349fea4edf978e1bd847986ed3",
+        "8c273ffc559ef02dc3afe12fa5576c3d7134ee39ff3b67f9c98dada9cd2b0358",
+        "117b7aac5c033705b64fc53e97b00912e1fec4f50cff9869aee75b750b3529a6",
+        "8c273ffc559ef02dc3afe12fa5576c3d7134ee39ff3b67f9c98dada9cd2b0358"
+      ]
+    },
+    {
+      "candidate": "cand2",
+      "source_sha256": "1aa94153c4cf5d58f86b40f58c45e44e5eff516fb76bf54d5e88eec065b00477",
+      "selection_key": [
+        41.0,
+        1,
+        -7,
+        -457
+      ],
+      "receipts": [
+        "8c273ffc559ef02dc3afe12fa5576c3d7134ee39ff3b67f9c98dada9cd2b0358",
+        "8c273ffc559ef02dc3afe12fa5576c3d7134ee39ff3b67f9c98dada9cd2b0358",
+        "117b7aac5c033705b64fc53e97b00912e1fec4f50cff9869aee75b750b3529a6",
+        "8c273ffc559ef02dc3afe12fa5576c3d7134ee39ff3b67f9c98dada9cd2b0358",
+        "8c273ffc559ef02dc3afe12fa5576c3d7134ee39ff3b67f9c98dada9cd2b0358",
+        "8c273ffc559ef02dc3afe12fa5576c3d7134ee39ff3b67f9c98dada9cd2b0358",
+        "8c273ffc559ef02dc3afe12fa5576c3d7134ee39ff3b67f9c98dada9cd2b0358",
+        "0852a31ea06a56729ca21329ae7909dc8357d7aa8b8134ed01d9ce1868e2f332",
+        "8c273ffc559ef02dc3afe12fa5576c3d7134ee39ff3b67f9c98dada9cd2b0358",
+        "0852a31ea06a56729ca21329ae7909dc8357d7aa8b8134ed01d9ce1868e2f332"
+      ]
+    }
+  ]
+}

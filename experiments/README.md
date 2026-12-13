@@ -1,8 +1,16 @@
 # 实验与证据
 
-**12 月 4–6 日 · 已完成的开发对照。** 每项任务使用 10 个开发布局。Scratch 在分类、叠碗和抓取上分别完整成功 6、10、10 次。分类技能迁移前三轮均分为 35、50.5、50.5。 [逐轮成绩、代码与原生回执](../experiments/v2_development_20261206/README.md)
+按问题查找实验。各批次编号、英文缩写和布局名称可查[实验名称对照](../docs/TERMS.md)。
 
-**本周已结题 · 12 月 2–3 日。** 12 月 2–3 日完成抓取泛化、分类失分诊断与三任务反馈模态消融，可逐布局核对父策略及 A、B、C、D 四组。 [实验说明、代码与原生成绩](../experiments/feedback_modalities_20261203/README.md)
+| 研究问题 | 方法和结果 | 数据 |
+|---|---|---|
+| 分类和抓取为什么在后几轮失分？ | [12 月 12–13 日 · 单文件与模块化](policy_evaluation_20261213/architecture/README.md) | [逐轮均分](policy_evaluation_20261213/architecture/rounds.csv) |
+| 先尝试旧规划器能恢复抓取吗？ | [12 月 13 日 · 调用顺序和重复性](policy_evaluation_20261213/pickup/README.md) | [初测与复测](policy_evaluation_20261213/pickup/results.csv) |
+| 逐轮反馈和共享技能能否迁移？ | [12 月 7–12 日 · 三任务测试与在线规划](policy_evaluation_20261213/generalization/README.md) | [89 个测试布局](policy_evaluation_20261213/generalization/results.csv) |
+| 每轮选了哪份技能程序？ | [12 月 4–6 日 · 开发对照](v2_development_20261206/README.md) | [开发回合](v2_development_20261206/episodes.csv) |
+| 文字过程记录和关键帧各有什么作用？ | [12 月 2–3 日 · 四组反馈](feedback_modalities_20261203/README.md) | [同布局差值](feedback_modalities_20261203/paired-effects.csv) |
+
+## 11 月的实验
 
 11 月 23–29 日先检验手工规则的适用范围，再比较模型依据三类反馈修改代码后的独立布局结果。[批次 51–57 的分组数据、策略和原生回执](feedback_code_20261129/README.md)
 

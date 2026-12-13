@@ -1,5 +1,9 @@
 # 科研记录
 
+[12 月 7–13 日研究周记](notes_20261213/W50.md)按实际完成时间记录分类迁移第 4 轮、三任务测试、在线补测、代码结构比较和抓取复测。[数据与方法](../experiments/policy_evaluation_20261213/README.md) · [后续问题](../docs/RESEARCH_ROADMAP.md)
+
+12 月 2–6 日的记录分为[三任务反馈对照](../experiments/feedback_modalities_20261203/README.md)和[多轮代码改进的开发阶段](../experiments/v2_development_20261206/README.md)。开发和测试的成绩分别报告。
+
 [W48 模板科研日志](notes_20261129/W48.md)按八条记录整理 11 月 23–29 日的抓取泛化、分类闭环、叠碗、插管及反馈代码改进，记录各阶段的比较条件、指标与停止位置。[批次 51–57 实验包](../experiments/feedback_code_20261129/README.md)
 
 [W47 模板科研日志](../research/notes_20261122/W47.md) 收录 EXP-2026W47-001 至 006，覆盖 M0、M1、十版本抓取筛选及分类迁移的三个阶段。[W47 实验与逐回合证据](../experiments/task_transfer_20261122/README.md)

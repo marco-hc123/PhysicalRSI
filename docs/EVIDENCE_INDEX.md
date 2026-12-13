@@ -1,5 +1,21 @@
 # 研究证据导航
 
+## 12 月研究证据
+
+| 要核对的说法 | 可以直接查看的记录 |
+|---|---|
+| 逐轮反馈和一次生成的候选预算是否可比 | [提案与有效排名](../experiments/v2_development_20261206/candidate-decisions.csv) · [最终测试记录](../experiments/policy_evaluation_20261213/generalization/results.csv) |
+| 分类迁移首轮领先、末轮差距收窄 | [逐轮选择](../experiments/policy_evaluation_20261213/generalization/selection.csv) · [同布局均差和区间](../experiments/policy_evaluation_20261213/generalization/paired-effects.csv) |
+| 在线组原来缺失，后来补测了哪些布局 | [原表](../experiments/policy_evaluation_20261213/generalization/online-missing.csv) · [独立补测](../experiments/policy_evaluation_20261213/generalization/online.csv) |
+| 后期分类失分是否集中 | [逐局分差](../experiments/policy_evaluation_20261213/architecture/classification.csv) · [原始得分与策略文件](../experiments/policy_evaluation_20261213/architecture/results.csv) |
+| 模块化或精简是否提高成绩 | [候选与准入](../experiments/policy_evaluation_20261213/architecture/candidates.csv) · [59 布局的配对统计](../experiments/policy_evaluation_20261213/architecture/paired-effects.csv) |
+| 哪些抓取结果在复测时变化 | [初测与复测](../experiments/policy_evaluation_20261213/pickup/results.csv) · [规划器调用与动作差异](../experiments/policy_evaluation_20261213/pickup/audit.csv) |
+| 12 月 3 日的反馈组为何存在不同分母 | [四组逐布局表](../experiments/feedback_modalities_20261203/layouts.csv) · [后续补齐的分类 D 组](../experiments/policy_evaluation_20261213/generalization/README.md) |
+
+[回合和评分哈希的区别](../experiments/policy_evaluation_20261213/README.md#如何从表格查回一次运行) · [原生评分](../experiments/policy_evaluation_20261213/native-receipts.jsonl) · [来源与哈希](../provenance/policy-evaluation-20261213.json)
+
+## 11 月中下旬
+
 11 月 23–29 日的账目包括 682 份有效终局和 6 个技术缺失位。按布局核查手工抓取的迁移效果，或在相同布局上核对三种反馈条件下冻结代码的原生得分。[抓取新布局](../experiments/feedback_code_20261129/pickup-unseen.csv) · [反馈条件配对表](../experiments/feedback_code_20261129/heldout.csv) · [逐回合证据](../experiments/feedback_code_20261129/episodes.jsonl)
 
 W47 公开了 233 份带布局身份的有效原生回执。抓取比较使用历史配对布局，分类分别给出参与选择的 5 个正式布局和另行评估的 15 个布局。[W47 实验与逐回合证据](../experiments/task_transfer_20261122/README.md)

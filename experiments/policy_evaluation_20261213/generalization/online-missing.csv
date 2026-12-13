@@ -1,0 +1,16 @@
+﻿task,index,status,online_score,online_time_s,online_api_usd,api_requests,network_s,peak_score,peak_time_s,peak_api_usd
+classify_objects,formal/11,technical_missing,,,,2,,100.0,178.51805291324854,0
+classify_objects,formal/14,technical_missing,,,,2,,15.0,297.1083028316498,0
+classify_objects,formal/17,technical_missing,,,,2,,15.0,314.9568805322051,0
+classify_objects,formal/5,technical_missing,,,,2,,100.0,183.60338592156768,0
+classify_objects,formal/8,technical_missing,,,,2,,15.0,334.1612768024206,0
+general_pickup,formal/1,technical_missing,,,,2,,100.0,56.971645787358284,0
+general_pickup,formal/12,technical_missing,,,,2,,0.0,66.81058402359486,0
+general_pickup,formal/16,technical_missing,,,,2,,100.0,56.94860938936472,0
+general_pickup,formal/5,technical_missing,,,,2,,100.0,79.19514554738998,0
+general_pickup,formal/9,technical_missing,,,,2,,100.0,56.43271293491125,0
+stack_bowls,holdout/20,technical_missing,,,,2,,100.0,95.95640482008457,0
+stack_bowls,holdout/23,technical_missing,,,,2,,100.0,97.47108791768551,0
+stack_bowls,holdout/26,technical_missing,,,,2,,15.0,210.34663728624582,0
+stack_bowls,holdout/29,technical_missing,,,,2,,100.0,102.07257164269686,0
+stack_bowls,holdout/32,technical_missing,,,,2,,100.0,101.87056402862072,0

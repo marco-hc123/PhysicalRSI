@@ -1,5 +1,20 @@
 # 代码导览
 
+## 沿着一次失分找代码
+
+在[分类逐布局变化](../experiments/policy_evaluation_20261213/architecture/classification.csv)里查 `unseen_cls/102`。该布局第 2 轮满分，末轮为 15 分。打开[第 2 轮代码](../experiments/v2_development_20261206/code/candidates/classify_objects/V2_Scratch/round2/cand2/policy.py)和[第 3 轮代码](../experiments/v2_development_20261206/code/candidates/classify_objects/V2_Scratch/round3/cand2/policy.py)即可对照。第 4 轮保留第 3 轮版本，具体选择见[逐轮表](../experiments/policy_evaluation_20261213/generalization/selection.csv)。
+
+| 想查的改动 | 源码或记录 |
+|---|---|
+| 抓取和叠碗的技能如何用于分类 | [共享函数](../experiments/v2_development_20261206/code/shared_physical_skills.py) · [迁移最终代码](../experiments/v2_development_20261206/code/candidates/classify_objects/V2_Transfer/round2/cand1/policy.py) · [第四轮选择](../experiments/policy_evaluation_20261213/generalization/transfer-round4.json) |
+| 单文件精简与模块化改写 | [精简候选](../experiments/policy_evaluation_20261213/architecture/code/compact/) · [模块化起点与候选](../experiments/policy_evaluation_20261213/architecture/code/modular/) · [哪些模块实际改动](../experiments/policy_evaluation_20261213/architecture/candidates.csv) |
+| 抓取接近方案的调用先后 | [原末轮代码](../experiments/v2_development_20261206/code/candidates/general_pickup/V2_Scratch/round4/cand2/policy.py) · [旧方案优先](../experiments/policy_evaluation_20261213/pickup/code/P_fallback.py) · [停用新分支](../experiments/policy_evaluation_20261213/pickup/code/P_no_flat.py) · [追加未调用代码](../experiments/policy_evaluation_20261213/pickup/code/P_bloat.py) |
+| 反馈条件如何控制 | [分数、文字、画面的输入字段](../experiments/feedback_modalities_20261203/code/feedback_fields.py) · [四组定义](../experiments/feedback_modalities_20261203/README.md) |
+
+公开策略是当时的源文件快照，依赖任务接口和仿真环境。[离线核验](REPRODUCE.md)读取源码并检查哈希与语法树，无需执行这些程序。
+
+## 11 月的策略和候选
+
 查看模型实际改了什么，可以先读两项任务的父程序，再看 C 组入选版本如何选择分类落点、如何为叠碗搜索可达姿态。候选目录按任务、反馈条件、轮次和提案编号组织。[父程序、候选与改动](../experiments/feedback_code_20261129/code/) · [开发选择与留出结果](../experiments/feedback_code_20261129/README.md)
 
 抓取扩展按配置追踪三维取点、朝向、闭爪和重抓；分类按首次筛选、C3_fix 退臂诊断、C6/C7 闭环分别保存源码。[抓取配置与实现](../experiments/task_transfer_20261122/pickup/) · [分类策略实现](../experiments/task_transfer_20261122/classify/)

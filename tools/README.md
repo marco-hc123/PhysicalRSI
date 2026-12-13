@@ -1,5 +1,14 @@
 # 离线证据工具
 
+| 命令 | 核查内容 |
+|---|---|
+| `python -B tools/verify_policy_evaluation.py` | 12 月 13 日归档的原生评分、跨表复用、三任务测试、在线补测、架构比较和抓取复测 |
+| `python -B tools/verify_policy_evaluation.py --bootstrap` | 另用 NumPy 重算架构实验的 90 个配对区间 |
+| `python -B tools/verify_v2_development.py` | 12 月 6 日前完成的 24 次选优与 635 个有效开发结果 |
+| `python -B tools/verify_w49.py` | 12 月 3 日前完成的四组反馈实验和 59 个测试布局 |
+
+[复算范围与所需目录](../docs/REPRODUCE.md) · [实验名称对照](../docs/TERMS.md)
+
 运行 `python3 -B tools/verify_w48.py` 可校验五期汇报的文件哈希，读取 688 个评测位的状态，并从有效原生终局核对分类和叠碗的留出配对表。
 
 运行 `python3 -B tools/verify_w47.py` 可独立验证 11 月 16–22 日的 233 个原生终局，复算抓取成功数、分类配对分差，并核对历史基线。

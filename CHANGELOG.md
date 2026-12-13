@@ -1,5 +1,15 @@
 # 更新记录
 
+## 2026-12-13 · 多轮改进、跨任务迁移与抓取复测
+
+- 公开[第 59–62 批研究结果](experiments/policy_evaluation_20261213/README.md)，包括 89 个布局的三任务比较、15 局在线补测、59 个布局的代码结构比较，以及抓取初测和分歧布局复测。
+- 为每组结果提供逐局表、代码索引、原生评分与[离线核验脚本](tools/verify_policy_evaluation.py)。保留历史缺失记录，标明复用回合和追加复测。
+- 按研究问题重写首页，增加[实验名称对照](docs/TERMS.md)。说明早期反馈组和后续代码结构组的编号区别，区分开发成绩、测试表现和事后分析。
+
+## 2026-12-02 至 12-06 · 反馈对照和开发实验
+
+补齐[抓取与反馈对照](experiments/feedback_modalities_20261203/README.md)及[多轮开发成绩](experiments/v2_development_20261206/README.md)。分类迁移前三轮在当周完成，第四轮和测试集结果见下一期。[12 月 6 日汇报](reports/presentations/PhysicalRSI_report_20261206.pptx)
+
 ## 2026-11-30 · 研究进度截至 11 月 29 日
 
 首页按五次阶段汇报组织研究问题与结论。补入四份汇报原稿、W48 周志、批次 51–57 的策略与数据，并增加原生终局和独立布局的离线核验。[汇报索引](reports/presentations/README.md) · [W48 实验包](experiments/feedback_code_20261129/README.md)

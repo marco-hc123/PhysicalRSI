@@ -1,0 +1,25 @@
+task,arm,round,slot,admitted,response_status,valid_dev,nodes,allowed,changed,code
+classify_objects,A,round1,cand1,True,completed,10,101,,,experiments/policy_evaluation_20261213/architecture/code/compact/classify_objects/round1/cand1/policy.py
+classify_objects,A,round1,cand2,True,completed,10,91,,,experiments/policy_evaluation_20261213/architecture/code/compact/classify_objects/round1/cand2/policy.py
+classify_objects,A,round2,cand1,True,completed,10,107,,,experiments/policy_evaluation_20261213/architecture/code/compact/classify_objects/round2/cand1/policy.py
+classify_objects,A,round2,cand2,False,incomplete,0,,,,
+general_pickup,A,round1,cand1,True,completed,10,67,,,experiments/policy_evaluation_20261213/architecture/code/compact/general_pickup/round1/cand1/policy.py
+general_pickup,A,round1,cand2,True,completed,10,64,,,experiments/policy_evaluation_20261213/architecture/code/compact/general_pickup/round1/cand2/policy.py
+general_pickup,A,round2,cand1,True,completed,10,66,,,experiments/policy_evaluation_20261213/architecture/code/compact/general_pickup/round2/cand1/policy.py
+general_pickup,A,round2,cand2,True,completed,10,63,,,experiments/policy_evaluation_20261213/architecture/code/compact/general_pickup/round2/cand2/policy.py
+classify_objects,B,round1,cand1,True,completed,10,78,m_verify_exit,m_verify_exit,experiments/policy_evaluation_20261213/architecture/code/modular/classify_objects/round1/cand1/policy.py
+classify_objects,B,round1,cand2,True,completed,10,79,m_verify_exit m_manipulate,m_manipulate m_verify_exit,experiments/policy_evaluation_20261213/architecture/code/modular/classify_objects/round1/cand2/policy.py
+classify_objects,B,round2,cand1,True,completed,10,87,m_verify_exit,m_verify_exit,experiments/policy_evaluation_20261213/architecture/code/modular/classify_objects/round2/cand1/policy.py
+classify_objects,B,round2,cand2,False,incomplete,0,,m_verify_exit m_grasp,,
+classify_objects,B,round3,cand1,True,completed,10,86,m_verify_exit,m_verify_exit,experiments/policy_evaluation_20261213/architecture/code/modular/classify_objects/round3/cand1/policy.py
+classify_objects,B,round3,cand2,True,completed,10,89,m_verify_exit m_grasp,m_grasp m_verify_exit,experiments/policy_evaluation_20261213/architecture/code/modular/classify_objects/round3/cand2/policy.py
+classify_objects,B,round4,cand1,True,completed,10,89,m_verify_exit,m_verify_exit,experiments/policy_evaluation_20261213/architecture/code/modular/classify_objects/round4/cand1/policy.py
+classify_objects,B,round4,cand2,True,completed,10,86,m_verify_exit m_manipulate,m_manipulate m_verify_exit,experiments/policy_evaluation_20261213/architecture/code/modular/classify_objects/round4/cand2/policy.py
+general_pickup,B,round1,cand1,True,completed,10,37,m_verify_exit,m_verify_exit,experiments/policy_evaluation_20261213/architecture/code/modular/general_pickup/round1/cand1/policy.py
+general_pickup,B,round1,cand2,True,completed,10,46,m_verify_exit m_manipulate,m_manipulate m_verify_exit,experiments/policy_evaluation_20261213/architecture/code/modular/general_pickup/round1/cand2/policy.py
+general_pickup,B,round2,cand1,True,completed,10,51,m_manipulate,m_manipulate,experiments/policy_evaluation_20261213/architecture/code/modular/general_pickup/round2/cand1/policy.py
+general_pickup,B,round2,cand2,True,completed,10,54,m_manipulate m_grasp,m_grasp m_manipulate,experiments/policy_evaluation_20261213/architecture/code/modular/general_pickup/round2/cand2/policy.py
+general_pickup,B,round3,cand1,True,completed,10,60,m_manipulate,m_manipulate,experiments/policy_evaluation_20261213/architecture/code/modular/general_pickup/round3/cand1/policy.py
+general_pickup,B,round3,cand2,True,completed,10,61,m_manipulate m_grasp,m_grasp m_manipulate,experiments/policy_evaluation_20261213/architecture/code/modular/general_pickup/round3/cand2/policy.py
+general_pickup,B,round4,cand1,True,completed,10,58,m_manipulate,m_manipulate,experiments/policy_evaluation_20261213/architecture/code/modular/general_pickup/round4/cand1/policy.py
+general_pickup,B,round4,cand2,True,completed,10,61,m_manipulate m_grasp,m_grasp m_manipulate,experiments/policy_evaluation_20261213/architecture/code/modular/general_pickup/round4/cand2/policy.py

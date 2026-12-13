@@ -1,10 +1,10 @@
 # 报告与汇报材料
 
-**12 月 4–6 日 · 已完成的开发对照。** 每项任务使用 10 个开发布局。Scratch 在分类、叠碗和抓取上分别完整成功 6、10、10 次。分类技能迁移前三轮均分为 35、50.5、50.5。 [逐轮成绩、代码与原生回执](../experiments/v2_development_20261206/README.md)
+[12 月 7–13 日研究周记](../research/notes_20261213/W50.md)记录了三任务测试、分类迁移、在线规划、代码结构比较和抓取复测。本期图表可直接查看[逐轮分数](../experiments/policy_evaluation_20261213/architecture/rounds.png)、[分类逐布局变化](../experiments/policy_evaluation_20261213/architecture/classification.png)和[抓取复测](../experiments/policy_evaluation_20261213/pickup/repeats.png)。
 
-**本周已结题 · 12 月 2–3 日。** 12 月 2–3 日完成抓取泛化、分类失分诊断与三任务反馈模态消融，可逐布局核对父策略及 A、B、C、D 四组。 [实验说明、代码与原生成绩](../experiments/feedback_modalities_20261203/README.md)
+[阶段汇报与逐页索引](presentations/README.md)收录 11 月 2 日至 12 月 6 日的六份原稿。汇报中的成绩保留当时的统计范围。上期[反馈对照](../experiments/feedback_modalities_20261203/README.md)与[多轮开发实验](../experiments/v2_development_20261206/README.md)可同[后续测试](../experiments/policy_evaluation_20261213/README.md)对照阅读。
 
-给汇报读者的入口是[五期阶段汇报原稿与页码索引](presentations/README.md)。最后一期把抓取泛化与分类、叠碗的代码自改进放在一起比较。[11 月 29 日结果与证据](../experiments/feedback_code_20261129/README.md)
+11 月 29 日汇报比较手工抓取的泛化，以及模型改写分类和叠碗代码的结果。[实验与证据](../experiments/feedback_code_20261129/README.md)
 
 11 月 16–22 日可从[抓取正式布局图](../experiments/task_transfer_20261122/figures/01_pickup_formal.png)、[十版本筛选图](../experiments/task_transfer_20261122/figures/02_pickup_screen.png)和[分类正式布局图](../experiments/task_transfer_20261122/figures/03_classify_formal.png)查阅两项任务的结果与分母。[W47 实验与逐回合证据](../experiments/task_transfer_20261122/README.md)
 

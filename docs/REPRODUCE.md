@@ -1,5 +1,22 @@
 # 实验条件与复现说明
 
+## 复算 12 月的结果
+
+从仓库根目录运行以下命令。前三条只需 Python 标准库。最后一条需要 NumPy，会按原顺序和随机种子重采样，重算第 61 批的 90 个配对区间。
+
+```bash
+python -X utf8 -B tools/verify_w49.py
+python -X utf8 -B tools/verify_v2_development.py
+python -X utf8 -B tools/verify_policy_evaluation.py
+python -X utf8 -B tools/verify_policy_evaluation.py --bootstrap
+```
+
+前两个脚本分别检查 12 月 2–3 日的反馈对照和 12 月 4–6 日已完成的开发轮次。第三个检查[第 59–62 批公开结果](../experiments/policy_evaluation_20261213/README.md)。它会回读早期开发与反馈表，需同时保留这三个实验目录、11 月 29 日的策略代码和 `provenance` 清单。
+
+复算项目包括原生评分和回合复用、89 个布局的 46 项比较、15 个在线补测布局、59 个布局的 90 项架构比较，以及抓取的 80 项配对比较和 9 局复测。第 59–60 批的区间沿用原始统计文件。核验不发起模型请求，也不重新执行机器人仿真。若要重跑策略，还需要相应的任务接口、场景资产与执行环境。
+
+## 复算 11 月的结果
+
 核对 11 月 29 日汇报时，在根目录运行 `python3 -B tools/verify_w48.py`。脚本使用 Python 标准库读取原生回执、匹配布局及策略、核对两项任务的留出表，并检查五份 PPT 的哈希。[W48 实验说明](../experiments/feedback_code_20261129/README.md)
 
 从根目录运行 `python3 -B tools/verify_w47.py`，可校验公开文件哈希并从原生回执复算 20 对抓取与 20 对分类布局。数据与源码依赖说明见实验包。[W47 实验与逐回合证据](../experiments/task_transfer_20261122/README.md)
