@@ -1,5 +1,11 @@
 # 更新记录
 
+## 2026-12-17 · 统一研究术语体系与文档分层整理
+
+- 在[统一术语对照](docs/TERMS.md)中建立无歧义规范名称（`Init`、`FB-Score/Text/Visual/Full`、`Bo8`、`Iter-R1..R4`、`WarmStart`、`SkillTransfer`、`Online-VLM`、`Compact`、`Modular`），消除不同实验阶段混用 `A/B/C/D` 和内部批次编号带来的阅读障碍，同时完整保留与原始 CSV 字段的一一映射。
+- 按“研究主线 vs 审计归档”分层重构[首页](README.md)、[研究总览](docs/RESEARCH_OVERVIEW_ZH.md)、[核心结果总表](docs/RESULTS.md)、[研究路线图](docs/RESEARCH_ROADMAP.md)与[仓库地图](docs/REPOSITORY_MAP.md)；将 11 月 8 日前的原始批次账本无损迁入 `docs/archive/` 独立归档页。
+- 本次更新仅整理文档结构与术语表述，**不修改任何原始实验数据、代码快照或统计口径**（新增仿真与 API 调用均为 0）。
+
 ## 2026-12-13 · 多轮改进、跨任务迁移与抓取复测
 
 - 公开[第 59–62 批研究结果](experiments/policy_evaluation_20261213/README.md)，包括 89 个布局的三任务比较、15 局在线补测、59 个布局的代码结构比较，以及抓取初测和分歧布局复测。

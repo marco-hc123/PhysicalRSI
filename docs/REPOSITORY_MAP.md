@@ -1,38 +1,40 @@
 # 仓库地图
 
-- 想读研究结论，先看[首页](../README.md)和[结果总表](RESULTS.md)。不熟悉分组编号可查[名称对照](TERMS.md)。
-- 想对照具体程序，先看[代码导览](CODE_GUIDE.md)。[12 月 13 日实验目录](../experiments/policy_evaluation_20261213/README.md)按三任务测试、代码结构和抓取复测分成三个子目录。
-- 想查阶段汇报，可从[汇报索引](../reports/presentations/README.md)按页码查找代码和数据。按日期查阅请看[科研记录](../research/README.md)。
+本仓库按**三层结构**组织：**顶层研究文档**面向快速读懂研究故事与核心结论，**专题实验目录**保存逐布局数据与策略源码，**历史与审计归档**保留早期原始账本和哈希校验。
 
-11 月 29 日的[实验包](../experiments/feedback_code_20261129/README.md)汇集候选代码、分组数据、逐回合证据与结果图。[W48 周志](../research/notes_20261129/W48.md)可按实验编号回查。
+---
 
-11 月 16–22 日实验包集中保存策略快照、逐布局配对表、原生回执和图。[W47 实验与逐回合证据](../experiments/task_transfer_20261122/README.md) · [W47 模板科研日志](../research/notes_20261122/W47.md)
+## 第一层：研究主线文档（推荐先看）
 
-[项目首页](../README.md)按系统架构、研究路线和实测基准组织。11 月 15 日补充的代码与数据在 experiments/planning_feedback_20261115，11 月 19–20 日核实的抓取迁移在 experiments/pickup_transfer_20261119。科研记录按周保留原实验编号。[规划反馈与独立验收](../experiments/planning_feedback_20261115/README.md) · [三模块抓取迁移](../experiments/pickup_transfer_20261119/README.md) · [W46 模板科研日志](../research/notes_20261115/W46.md)
+| 文件 | 解决什么问题 |
+|---|---|
+| [项目首页](../README.md) | 3 分钟了解核心问题、五大发现、统一命名速查与离线核验命令 |
+| [研究总览](RESEARCH_OVERVIEW_ZH.md) | 按 5 个递进研究问题梳理完整叙事与证据边界 |
+| [核心结果总表](RESULTS.md) | 5 张结构化汇总表，统一术语呈现全部最新核心数据 |
+| [统一术语对照](TERMS.md) | 规范研究名称 ↔ 原始 CSV 字段映射，消除跨实验 `A/B/C/D` 歧义 |
+| [研究路线图](RESEARCH_ROADMAP.md) | 下一步最小复测对照与通向论文的 4 项缺口 |
+| [代码导览](CODE_GUIDE.md) | 按具体研究问题直接跳转对应策略代码与修改差异 |
 
-## 截至 11 月 8 日的目录与归档
+---
 
-[完整研究总览](RESEARCH_OVERVIEW_ZH.md) · [研究路线图](RESEARCH_ROADMAP.md) · [代码导览](CODE_GUIDE.md)
+## 第二层：核心专题实验与汇报
 
-下表说明仓库的基础目录。11 月 8 日的归档清单仅覆盖当时已有的材料。
-
-| 位置 | 用途 | 入口 |
+| 专题 | 对应目录 | 核心内容 |
 |---|---|---|
-| docs | 当前结论、研究机制、证据导航、复现条件 | [最新结果](RESULTS.md)、[复现](REPRODUCE.md) |
-| experiments | 各批协议、候选、逐例数据、无损原件 | [实验入口](../experiments/README.md) |
-| research | 研究问题、讨论、模板周志、逐日记录 | [科研记录](../research/README.md) |
-| reports | 带日期的历史报告、图表、视频与PPT | [报告入口](../reports/README.md) |
-| tools | 标准库只读证据检索与复算 | [工具说明](../tools/README.md) |
-| provenance | 来源指纹、范围、历史版本与整理审计 | [11 月 8 日覆盖范围](../provenance/week-coverage-20261108.json)、[核验](../provenance/week-verification-20261108.json) |
-| upstream/PhysicalRSI | 固定上游快照 | 根UPSTREAM.json及原许可证 |
-| integration/framework-validation-v3 | 历史冻结集成实现 | 与上游区别见复现说明 |
-| procedures/historical_server | 当时执行/整理脚本 | 历史追溯，非当前一键安装入口 |
-| environment、configs | 依赖记录和配置样例 | 不含完整环境、权重与实际凭据 |
-| third_party | 外部依赖许可 | [第三方来源](../THIRD_PARTY_NOTICES.md) |
+| 多轮进化、架构对照与抓取复测（12 月 7–13 日） | [experiments/policy_evaluation_20261213](../experiments/policy_evaluation_20261213/README.md) | `generalization/`（89 布局 + 在线对照）、`architecture/`（倒 U 与 `Compact / Modular`）、`pickup/`（调用顺序与复测） |
+| 10 布局多轮开发与候选选优（12 月 4–6 日） | [experiments/v2_development_20261206](../experiments/v2_development_20261206/README.md) | `Init / Bo8 / Iter / WarmStart / SkillTransfer` 各轮源码与选择记录 |
+| 2×2 反馈模态消融（11 月 29 日–12 月 3 日） | [feedback_modalities_20261203](../experiments/feedback_modalities_20261203/README.md) · [feedback_code_20261129](../experiments/feedback_code_20261129/README.md) | `FB-Score / FB-Text / FB-Visual / FB-Full` 四组控制变量实验与源码 |
+| 阶段汇报 PPT 索引 | [reports/presentations](../reports/presentations/README.md) | 历次汇报原稿及按页码关联的数据入口 |
 
-阅读顺序：当前结论 → 对应研究问题 → 批次协议 → 逐例结果 → 原件哈希。核验现有数据先运行只读工具；实际重新运行仿真另外需要冻结依赖与新输出目录。
+---
 
-旧PPT、暂停和草案保持原日期。目录数、原件数、视频数、CPU探针与原生回合不互相替代。
+## 第三层：早期实验、原始目录与审计归档
 
-
-11 月 8 日归档的主要入口：`experiments/system2_diagnostics_20261106_20261108/`保存批次32–43与读取指引；`reports/research_week_20261102_20261108/`保留完整可携带周包；`research/notes_20261108/`保存接续模板科研档案。旧`system2_followup_through_20261105/`与`notes_20261107/`维持原日期，避免把历史快照当作当前全项目结论。
+| 目录 / 文件 | 用途 | 入口 |
+|---|---|---|
+| `docs/archive/` | 11 月 8 日前的早期总览、结果账本、路线图与历史快照 | [早期总览](archive/OVERVIEW_20261108_LEDGER.md) · [早期结果](archive/RESULTS_20261108_LEDGER.md) · [早期路线](archive/ROADMAP_20261108_LEDGER.md) |
+| 11 月中下旬实验包 | 规划反馈、三模块抓取迁移与手工规则上限验证 | [规划反馈](../experiments/planning_feedback_20261115/README.md) · [抓取迁移](../experiments/pickup_transfer_20261119/README.md) · [手工迁移](../experiments/task_transfer_20261122/README.md) |
+| `research/` | 按周留存的科研日志与内部批次记录（W46–W50） | [科研记录](../research/README.md) |
+| `tools/` | 只读离线核验脚本（哈希、评分、配对统计与复算） | [工具说明](../tools/README.md) · [复现与核验](REPRODUCE.md) |
+| `provenance/` | 来源指纹、覆盖范围与审计清单 | [12 月 13 日来源清单](../provenance/policy-evaluation-20261213.json) · [证据索引](EVIDENCE_INDEX.md) |
+| `upstream/`、`integration/`、`procedures/` | 冻结上游快照、早期集成适配与历史服务器脚本（只供追溯） | [UPSTREAM.json](../UPSTREAM.json) · [第三方许可](../THIRD_PARTY_NOTICES.md) |
